@@ -18,7 +18,9 @@ import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
 import org.matrix.vector.daemon.data.ConfigCache
 import org.matrix.vector.daemon.data.FileSystem
 import org.matrix.vector.daemon.env.CliSocketServer
@@ -26,9 +28,7 @@ import org.matrix.vector.daemon.env.Dex2OatServer
 import org.matrix.vector.daemon.ipc.BRIDGE_TRANSACTION_CODE
 import org.matrix.vector.daemon.ipc.ManagerService
 import org.matrix.vector.daemon.ipc.SystemServerService
-import org.matrix.vector.daemon.system.ServiceWaiters
 import org.matrix.vector.daemon.utils.applyNotificationWorkaround
-import org.matrix.vector.daemon.utils.applySqliteHelperWorkaround
 
 private const val TAG = "VectorDaemon"
 private const val ACTION_SEND_BINDER = 1
@@ -108,11 +108,6 @@ object VectorDaemon {
     Process.setThreadPriority(Process.THREAD_PRIORITY_FOREGROUND)
     @Suppress("DEPRECATION") Looper.prepareMainLooper()
 
-    // Apply the stored dex-obfuscation setting before any module or preload can read the DEX.
-    applySqliteHelperWorkaround()
-    val dexObfuscate = ManagerService.isDexObfuscationEnabled()
-    ConfigCache.applyDexObfuscation(dexObfuscate)
-
     // Squat on the proxy service name immediately, which creates the early IPC channel of
     // FrameworkService for our Zygisk module during system_server specialization.
     SystemServerService.registerProxyService(proxyServiceName)
@@ -125,7 +120,13 @@ object VectorDaemon {
     ActivityThread.systemMain()
     DdmHandleAppName.setAppName("org.matrix.vector.daemon", 0)
 
-    // Preload Framework DEX in the background
+    // Apply the stored dex-obfuscation setting only after Android's framework has initialized,
+    // and never let a bad preference prevent the daemon from coming up. Referencing ConfigCache
+    // first also runs its SQLite workaround before the config database is opened.
+    val fallbackDexObfuscate = ConfigCache.state.isDexObfuscateEnabled
+    val dexObfuscate =
+        runCatching { ManagerService.isDexObfuscationEnabled() }.getOrDefault(fallbackDexObfuscate)
+    ConfigCache.applyDexObfuscation(dexObfuscate)
     scope.launch { FileSystem.getPreloadDex(dexObfuscate) }
 
     // Wait for Android core services
@@ -148,9 +149,11 @@ object VectorDaemon {
     throw RuntimeException("Main thread loop unexpectedly exited")
   }
 
-  private fun waitForSystemService(name: String) {
-    Log.i(TAG, "Waiting for system service: $name")
-    ServiceWaiters.await(name)
+  private fun waitForSystemService(name: String) = runBlocking {
+    while (ServiceManager.getService(name) == null) {
+      Log.i(TAG, "Waiting system service: $name for 1s")
+      delay(1000)
+    }
   }
 
   // The bridge is setup in `system_server` via Zygisk API
@@ -163,8 +166,15 @@ object VectorDaemon {
     Os.seteuid(0)
 
     runCatching {
+          var bridgeService: IBinder?
           if (isRestart) Log.w(TAG, "system_server restarted...")
-          val bridgeService: IBinder = ServiceWaiters.await(bridgeServiceName)
+
+          while (true) {
+            bridgeService = ServiceManager.getService(bridgeServiceName)
+            if (bridgeService?.pingBinder() == true) break
+            Log.i(TAG, "`$bridgeServiceName` service not ready, waiting 1s...")
+            Thread.sleep(1000)
+          }
 
           // Setup death recipient to handle system_server crashes
           val deathRecipient =
@@ -211,6 +221,7 @@ object VectorDaemon {
               reply.recycle()
             }
             Log.w(TAG, "No response from bridge, retrying...")
+            Thread.sleep(1000)
           }
 
           if (success) {

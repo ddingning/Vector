@@ -5,7 +5,6 @@
 #include <map>
 #include <string>
 #include <tuple>
-#include <vector>
 
 // This module is a client of the 'native' library.
 // We include the JNI bridge from 'native' to leverage its helper functions.
@@ -62,10 +61,6 @@ public:
      */
     lsplant::ScopedLocalRef<jobject> RequestSystemServerBinder(JNIEnv *env,
                                                                std::string bridgeServiceName);
-
-    /** Gives the bridge the raw framework dex so it can load the service-wait helper before the
-     *  obfuscated framework dex has been fetched from the daemon. */
-    void SetBootstrapDex(std::vector<uint8_t> dex);
 
     /**
      * @brief Asks the system_server binder for the application manager binder.
@@ -135,18 +130,6 @@ private:
 
     // --- Cached JNI References ---
     // These are initialized once and stored as global references for performance.
-
-    lsplant::ScopedLocalRef<jobject> AwaitServiceViaBootstrap(JNIEnv *env,
-                                                               const std::string &name);
-
-    // Raw framework dex, read from the module directory during preServerSpecialize. Its kept
-    // ServiceWaiter class is loaded once to wait for the daemon's rendezvous service without a
-    // 1 Hz polling loop.
-    std::vector<uint8_t> bootstrap_dex_;
-    bool bootstrap_loaded_ = false;
-    jobject bootstrap_class_loader_ = nullptr;
-    jclass bootstrap_entry_class_ = nullptr;
-    jmethodID bootstrap_wait_method_ = nullptr;
 
     // android.os.ServiceManager
     jclass service_manager_class_ = nullptr;

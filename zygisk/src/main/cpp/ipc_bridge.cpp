@@ -6,6 +6,7 @@
 
 #include <atomic>
 #include <string_view>
+#include <thread>
 
 using namespace std::literals::string_view_literals;
 
@@ -316,102 +317,6 @@ bool IPCBridge::IsSystemServerRunning(JNIEnv *env) {
     return binder.get() != nullptr;
 }
 
-void IPCBridge::SetBootstrapDex(std::vector<uint8_t> dex) {
-    bootstrap_dex_ = std::move(dex);
-}
-
-lsplant::ScopedLocalRef<jobject> IPCBridge::AwaitServiceViaBootstrap(JNIEnv *env,
-                                                                      const std::string &name) {
-    if (bootstrap_dex_.empty()) return {env, nullptr};
-
-    if (!bootstrap_loaded_) {
-        auto classloader_class = lsplant::JNI_FindClass(env, "java/lang/ClassLoader");
-        if (!classloader_class) return {env, nullptr};
-        auto getsyscl_mid = lsplant::JNI_GetStaticMethodID(
-            env, classloader_class.get(), "getSystemClassLoader", "()Ljava/lang/ClassLoader;");
-        auto system_classloader =
-            lsplant::JNI_CallStaticObjectMethod(env, classloader_class.get(), getsyscl_mid);
-        if (!system_classloader) return {env, nullptr};
-
-        auto byte_buffer_class = lsplant::JNI_FindClass(env, "java/nio/ByteBuffer");
-        if (!byte_buffer_class) return {env, nullptr};
-        auto dex_buffer = lsplant::ScopedLocalRef(
-            env, env->NewDirectByteBuffer(bootstrap_dex_.data(), bootstrap_dex_.size()));
-        if (!dex_buffer) return {env, nullptr};
-
-        auto loader_class = lsplant::JNI_FindClass(env, "dalvik/system/InMemoryDexClassLoader");
-        if (!loader_class) return {env, nullptr};
-        auto init_mid = lsplant::JNI_GetMethodID(env, loader_class.get(), "<init>",
-                                                 "(Ljava/nio/ByteBuffer;Ljava/lang/ClassLoader;)V");
-        if (!init_mid) return {env, nullptr};
-
-        auto loader = lsplant::ScopedLocalRef(env, env->NewObject(loader_class.get(), init_mid,
-                                                                  dex_buffer.get(),
-                                                                  system_classloader.get()));
-        if (env->ExceptionCheck() || !loader) {
-            env->ExceptionClear();
-            LOGE("Failed to create bootstrap ClassLoader for service wait.");
-            return {env, nullptr};
-        }
-
-        // Mark the raw dex trusted so its direct use of hidden service-manager APIs is allowed.
-        auto path_list = lsplant::JNI_GetObjectFieldOf(env, loader.get(), "pathList",
-                                                       "Ldalvik/system/DexPathList;");
-        if (path_list) {
-            auto elements = lsplant::JNI_Cast<jobjectArray>(lsplant::JNI_GetObjectFieldOf(
-                env, path_list.get(), "dexElements", "[Ldalvik/system/DexPathList$Element;"));
-            if (elements) {
-                for (auto &element : elements) {
-                    if (element.get() == nullptr) continue;
-                    auto dex_file = lsplant::JNI_GetObjectFieldOf(
-                        env, element.get(), "dexFile", "Ldalvik/system/DexFile;");
-                    if (dex_file.get() == nullptr) continue;
-                    auto cookie = lsplant::JNI_GetObjectFieldOf(env, dex_file.get(), "mCookie",
-                                                                "Ljava/lang/Object;");
-                    if (cookie.get() != nullptr) {
-                        (void)lsplant::MakeDexFileTrusted(env, cookie.get());
-                    }
-                }
-            }
-        }
-        if (env->ExceptionCheck()) env->ExceptionClear();
-
-        bootstrap_class_loader_ = env->NewGlobalRef(loader.get());
-        auto loader_class_cls = lsplant::JNI_FindClass(env, "java/lang/ClassLoader");
-        auto load_class_mid = lsplant::JNI_GetMethodID(
-            env, loader_class_cls.get(), "loadClass", "(Ljava/lang/String;)Ljava/lang/Class;");
-        auto entry_name = lsplant::ScopedLocalRef(
-            env, env->NewStringUTF("org.matrix.vector.bootstrap.ServiceWaiter"));
-        auto entry_class = lsplant::ScopedLocalRef(
-            env, env->CallObjectMethod(loader.get(), load_class_mid, entry_name.get()));
-        if (env->ExceptionCheck() || !entry_class) {
-            env->ExceptionClear();
-            LOGE("Failed to load bootstrap ServiceWaiter class.");
-            return {env, nullptr};
-        }
-        bootstrap_entry_class_ = static_cast<jclass>(env->NewGlobalRef(entry_class.get()));
-        bootstrap_wait_method_ = lsplant::JNI_GetStaticMethodID(
-            env, bootstrap_entry_class_, "waitForService", "(Ljava/lang/String;)Landroid/os/IBinder;");
-        if (!bootstrap_wait_method_) {
-            LOGE("Failed to resolve bootstrap ServiceWaiter.waitForService.");
-            return {env, nullptr};
-        }
-        bootstrap_loaded_ = true;
-    }
-
-    auto service_name = lsplant::ScopedLocalRef(env, env->NewStringUTF(name.c_str()));
-    auto binder = lsplant::ScopedLocalRef(
-        env, env->CallStaticObjectMethod(bootstrap_entry_class_, bootstrap_wait_method_,
-                                         service_name.get()));
-    if (env->ExceptionCheck() || !binder) {
-        env->ExceptionClear();
-        LOGE("Bootstrap service wait failed for `{}`.", name);
-        return {env, nullptr};
-    }
-    LOGI("Got system server binder via `{}` through service callback.", name);
-    return binder;
-}
-
 lsplant::ScopedLocalRef<jobject> IPCBridge::RequestSystemServerBinder(
     JNIEnv *env, std::string bridgeServiceName) {
     if (!initialized_) {
@@ -420,17 +325,25 @@ lsplant::ScopedLocalRef<jobject> IPCBridge::RequestSystemServerBinder(
     }
 
     auto service_name = lsplant::ScopedLocalRef(env, env->NewStringUTF(bridgeServiceName.data()));
-    auto binder = lsplant::JNI_CallStaticObjectMethod(env, service_manager_class_,
-                                                      get_service_method_, service_name.get());
-    if (binder) {
-        LOGI("Got system server binder via `{}`.", bridgeServiceName.data());
-        return binder;
+    lsplant::ScopedLocalRef<jobject> binder = {env, nullptr};
+
+    // The daemon process and system_server specialization run in parallel.
+    // On slower devices, the daemon may take several seconds to call addService.
+    // We poll for up to 10 seconds to ensure the early IPC channel for system_server is available.
+    const int max_retry = 10;
+    for (int i = 0; i < max_retry; ++i) {
+        binder = lsplant::JNI_CallStaticObjectMethod(env, service_manager_class_,
+                                                     get_service_method_, service_name.get());
+        if (binder) {
+            LOGI("Got system server binder via {} on attempt {}.", bridgeServiceName.data(), i + 1);
+            return binder;
+        }
+        LOGW("Failed to get system server binder via {}, will retry in 1 second...",
+             bridgeServiceName.data());
+        std::this_thread::sleep_for(std::chrono::seconds(1));
     }
 
-    auto awaited = AwaitServiceViaBootstrap(env, bridgeServiceName);
-    if (awaited) return awaited;
-
-    LOGE("Failed to get system server binder via `{}`.", bridgeServiceName.data());
+    LOGE("Failed to get system server binder after {} attempts. Aborting.", max_retry);
     return {env, nullptr};
 }
 
