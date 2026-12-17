@@ -3,6 +3,7 @@ package org.matrix.vector.daemon.data
 import android.content.ContentValues
 import android.database.sqlite.SQLiteDatabase
 import org.apache.commons.lang3.SerializationUtilsX
+import org.matrix.vector.daemon.BuildConfig
 
 private const val TAG = "VectorPreferenceStore"
 
@@ -24,7 +25,7 @@ object PreferenceStore {
             null,
             null,
             null)
-        .use { cursor -> // We only close the cursor
+        .use { cursor ->
           while (cursor.moveToNext()) {
             val key = cursor.getString(0)
             val blob = cursor.getBlob(1)
@@ -85,19 +86,52 @@ object PreferenceStore {
     db.delete("configs", whereClause.toString(), whereArgs.toTypedArray())
   }
 
+  private fun getConfig(key: String, default: Boolean): Boolean =
+      (getModulePrefs("lspd", 0, "config")[key] as? Boolean) ?: default
+
   fun isStatusNotificationEnabled(): Boolean =
-      getModulePrefs("lspd", 0, "config")["enable_status_notification"] as? Boolean ?: true
+      getConfig("enable_status_notification", true)
 
   fun setStatusNotification(enabled: Boolean) =
       updateModulePref("lspd", 0, "config", "enable_status_notification", enabled)
 
-  fun isVerboseLogEnabled(): Boolean =
-      getModulePrefs("lspd", 0, "config")["enable_verbose_log"] as? Boolean ?: true
+  fun isVerboseLogEnabled(): Boolean = getConfig("enable_verbose_log", false)
 
   fun setVerboseLog(enabled: Boolean) =
       updateModulePref("lspd", 0, "config", "enable_verbose_log", enabled)
 
-  fun isScopeRequestBlocked(pkg: String): Boolean =
-      (getModulePrefs("lspd", 0, "config")["scope_request_blocked"] as? Set<*>)?.contains(pkg) ==
-          true
+  /** Release builds default to obfuscation, debug builds default to readable names. */
+  fun isDexObfuscationEnabled(): Boolean =
+      getConfig("enable_dex_obfuscation", !BuildConfig.DEBUG)
+
+  fun setDexObfuscation(enabled: Boolean) =
+      updateModulePref("lspd", 0, "config", "enable_dex_obfuscation", enabled)
+
+  fun isSafeModeEnabled(): Boolean = getConfig("enable_safe_mode", false)
+
+  fun setSafeModeEnabled(enabled: Boolean) =
+      updateModulePref("lspd", 0, "config", "enable_safe_mode", enabled)
+
+  private fun readStringSet(key: String): Set<String> =
+      (getModulePrefs("lspd", 0, "config")[key] as? Set<*>)?.filterIsInstance<String>()?.toSet()
+          ?: emptySet()
+
+  private fun writeStringSet(key: String, values: Set<String>) =
+      updateModulePref("lspd", 0, "config", key, LinkedHashSet(values))
+
+  fun getSafeModeDisabledApps(): Set<String> = readStringSet("safe_mode_disabled")
+  fun setSafeModeDisabledApps(apps: Set<String>) = writeStringSet("safe_mode_disabled", apps)
+
+  fun getBlockedScopeRequests(): Set<String> = readStringSet("scope_request_blocked")
+  fun setBlockedScopeRequests(packages: Set<String>) =
+      writeStringSet("scope_request_blocked", packages)
+
+  fun unblockScopeRequest(packageName: String): Boolean {
+    val blocked = getBlockedScopeRequests()
+    if (packageName !in blocked) return false
+    setBlockedScopeRequests(blocked - packageName)
+    return true
+  }
+
+  fun isScopeRequestBlocked(pkg: String): Boolean = pkg in getBlockedScopeRequests()
 }

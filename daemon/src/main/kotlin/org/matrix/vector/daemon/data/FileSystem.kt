@@ -706,8 +706,7 @@ object FileSystem {
   /**
    * The parts still on disk for one of the two logs, oldest first.
    *
-   * Read from the directory rather than from LogcatMonitor's LRU so that a manager opened after a
-   * daemon restart still sees the history: the LRU is rebuilt empty, the files are not.
+   * Reads the legacy log directory left by older builds.
    */
   fun listLogParts(verbose: Boolean): List<String> {
     val prefix = if (verbose) "verbose_" else "modules_"

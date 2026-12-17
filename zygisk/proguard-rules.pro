@@ -9,3 +9,9 @@
 }
 -repackageclasses
 -allowaccessmodification
+
+
+# Loaded from the raw vector.dex by the native handshake before the obfuscated framework loads.
+-keep class org.matrix.vector.bootstrap.ServiceWaiter {
+    public static android.os.IBinder waitForService(java.lang.String);
+}

@@ -31,9 +31,6 @@
 }
 
 
--keepclasseswithmembers class org.matrix.vector.daemon.env.LogcatMonitor {
-    private int refreshFd(boolean);
-}
 -keepclassmembers class ** implements android.content.ContextWrapper {
     public int getUserId();
     public android.os.UserHandle getUser();

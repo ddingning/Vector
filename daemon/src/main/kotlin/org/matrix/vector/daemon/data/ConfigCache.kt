@@ -133,6 +133,10 @@ object ConfigCache {
         .onFailure { Log.e(TAG, "Failed to create misc directory", it) }
   }
 
+  fun applyDexObfuscation(enabled: Boolean) {
+    synchronized(this) { state = state.copy(isDexObfuscateEnabled = enabled) }
+  }
+
   fun isManager(uid: Int): Boolean {
     ensureCacheReady()
     return uid == state.managerUid || uid == BuildConfig.MANAGER_INJECTED_UID

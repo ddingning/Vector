@@ -269,12 +269,8 @@ object CliHandler {
 
   private fun handleLog(request: CliRequest): Any {
     return when (request.action) {
-      "clear" -> {
-        val verbose = request.options["verbose"] as? Boolean ?: false
-        ManagerService.startNewLogPart(verbose)
-        "Logs cleared successfully."
-      }
-      // "stream" is handled in SystemServerService.kt to attach the FileDescriptor
+      "clear" -> throw IllegalArgumentException("Continuous log capture is disabled.")
+      // "stream" is answered by CliSocketServer with the disabled explanation.
       else -> throw IllegalArgumentException("Unknown log action: ${request.action}")
     }
   }

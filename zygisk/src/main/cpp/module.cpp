@@ -5,8 +5,12 @@
 #include <elf/elf_image.h>
 #include <elf/symbol_cache.h>
 #include <jni/jni_bridge.h>
+#include <fcntl.h>
+#include <sys/stat.h>
 #include <sys/system_properties.h>
 #include <unistd.h>
+
+#include <vector>
 
 #include <zygisk.hpp>
 
@@ -383,6 +387,35 @@ void VectorModule::preServerSpecialize(zygisk::ServerSpecializeArgs *args) {
 
     // Initialize our IPC bridge singleton.
     IPCBridge::GetInstance().Initialize(env_);
+
+    // Read the raw framework dex while the module directory is still reachable. It carries the
+    // kept ServiceWaiter helper used by postServerSpecialize to wait for the daemon's rendezvous
+    // service via a servicemanager callback instead of a 1 Hz polling loop.
+    int dir_fd = api_ ? api_->getModuleDir() : -1;
+    if (dir_fd >= 0) {
+        int fd = openat(dir_fd, "framework/vector.dex", O_RDONLY | O_CLOEXEC);
+        close(dir_fd);
+        if (fd >= 0) {
+            struct stat st {};
+            if (fstat(fd, &st) == 0 && st.st_size > 0) {
+                std::vector<uint8_t> bytes(static_cast<size_t>(st.st_size));
+                size_t offset = 0;
+                while (offset < bytes.size()) {
+                    ssize_t n = read(fd, bytes.data() + offset, bytes.size() - offset);
+                    if (n <= 0) break;
+                    offset += static_cast<size_t>(n);
+                }
+                if (offset == bytes.size()) {
+                    IPCBridge::GetInstance().SetBootstrapDex(std::move(bytes));
+                } else {
+                    LOGW("Short read of bootstrap dex ({} of {} bytes).", offset, bytes.size());
+                }
+            }
+            close(fd);
+        } else {
+            LOGW("Could not open framework/vector.dex for bootstrap helper.");
+        }
+    }
 }
 
 void VectorModule::postServerSpecialize(const zygisk::ServerSpecializeArgs *args) {

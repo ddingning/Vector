@@ -18,6 +18,7 @@ import org.matrix.vector.daemon.data.FileSystem
 import org.matrix.vector.daemon.system.FIRST_APPLICATION_UID
 import org.matrix.vector.daemon.system.PER_USER_RANGE
 import org.matrix.vector.daemon.utils.InstallerVerifier
+import org.matrix.vector.daemon.utils.SafeMode
 import org.matrix.vector.daemon.utils.ObfuscationManager
 
 private const val TAG = "VectorFrameworkService"
@@ -298,6 +299,22 @@ object FrameworkService : IFrameworkService.Stub() {
         }
         .onFailure { Log.e(TAG, "Failed to open or verify manager APK", it) }
         .getOrNull()
+  }
+
+  override fun reportModuleTiming(
+      packageName: String,
+      loadNanos: Long,
+      hookNanos: Long,
+      hookCount: Int,
+  ) {
+    ensureRegistered()
+    if (packageName.isBlank()) return
+    ModuleTimingStore.record(packageName, loadNanos, hookNanos, hookCount)
+  }
+
+  override fun reportCrash() {
+    val info = ensureRegistered()
+    SafeMode.onCrash(info.processName, info.key.uid)
   }
 
   override fun requestManagerService(): IBinder? {

@@ -25,6 +25,7 @@ import org.matrix.vector.daemon.data.ProcessScope
 import org.matrix.vector.daemon.ipc.FrameworkService
 import org.matrix.vector.daemon.ipc.ManagerService
 import org.matrix.vector.daemon.ipc.ModuleAppService
+import org.matrix.vector.daemon.utils.SafeMode
 import org.matrix.vector.daemon.system.*
 
 private const val TAG = "VectorService"
@@ -78,9 +79,14 @@ object VectorService : IVectorDaemon.Stub() {
     if (FrameworkService.hasRegister(uid, pid)) return null
 
     val scope = ProcessScope(processName, uid)
-    if (!ManagerService.tryRegisterManagerProcess(pid, uid, processName) &&
-        ConfigCache.shouldSkipProcess(scope)) {
-      Log.d(TAG, "Skipped $processName/$uid")
+    val managerProcess = ManagerService.tryRegisterManagerProcess(pid, uid, processName)
+    val safeModeSuppressed = !managerProcess && SafeMode.isSuppressed(processName, uid)
+    if (safeModeSuppressed || (!managerProcess && ConfigCache.shouldSkipProcess(scope))) {
+      if (safeModeSuppressed) {
+        Log.i(TAG, "Skipped $processName/$uid (safe mode)")
+      } else {
+        Log.d(TAG, "Skipped $processName/$uid")
+      }
       return null
     }
 
@@ -580,14 +586,10 @@ object VectorService : IVectorDaemon.Stub() {
    * module does not take it away — `deleteModulePrefs` deletes what is filed under the module's own
    * name — and why [unblockScopeRequests] has to exist.
    */
-  @Suppress("UNCHECKED_CAST")
-  private fun blockedScopeRequests(): Set<String> =
-      PreferenceStore.getModulePrefs("lspd", 0, "config")["scope_request_blocked"] as? Set<String>
-          ?: emptySet()
+  private fun blockedScopeRequests(): Set<String> = PreferenceStore.getBlockedScopeRequests()
 
   private fun blockScopeRequests(packageName: String) {
-    PreferenceStore.updateModulePref(
-        "lspd", 0, "config", "scope_request_blocked", blockedScopeRequests() + packageName)
+    PreferenceStore.setBlockedScopeRequests(blockedScopeRequests() + packageName)
   }
 
   /**
@@ -600,10 +602,7 @@ object VectorService : IVectorDaemon.Stub() {
    * back — and a module that is gone has no decision left to honour.
    */
   private fun unblockScopeRequests(packageName: String) {
-    val blocked = blockedScopeRequests()
-    if (packageName !in blocked) return
-    PreferenceStore.updateModulePref(
-        "lspd", 0, "config", "scope_request_blocked", blocked - packageName)
+    if (!PreferenceStore.unblockScopeRequest(packageName)) return
     Log.i(TAG, "$packageName was uninstalled; it may ask for scope again if it returns")
   }
 }

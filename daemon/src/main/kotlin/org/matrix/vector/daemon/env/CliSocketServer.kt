@@ -8,7 +8,6 @@ import android.util.Log
 import java.io.DataInputStream
 import java.io.DataOutputStream
 import java.io.File
-import java.io.FileInputStream
 import java.io.IOException
 import kotlinx.coroutines.launch
 import org.matrix.vector.daemon.*
@@ -94,30 +93,11 @@ object CliSocketServer {
       val requestJson = input.readUTF()
       val request = VectorIPC.gson.fromJson(requestJson, CliRequest::class.java)
 
-      // Intercept Log Streaming specifically before CliHandler
       if (request.command == "log" && request.action == "stream") {
-        val verbose = request.options["verbose"] as? Boolean ?: false
-        val logFile = if (verbose) LogcatMonitor.getVerboseLog() else LogcatMonitor.getModulesLog()
-
-        if (logFile != null && logFile.exists()) {
-          val response = CliResponse(success = true, isFdAttached = true)
-          output.writeUTF(VectorIPC.gson.toJson(response))
-
-          // Open file and get raw FileDescriptor
-          val fis = FileInputStream(logFile)
-          val fd = fis.fd
-
-          // Attach FD to the next write operation
-          socket.setFileDescriptorsForSend(arrayOf(fd))
-          output.write(1) // Trigger byte to "carry" the ancillary FD data
-
-          // fis is closed when the socket/method finishes
-          return
-        } else {
-          output.writeUTF(
-              VectorIPC.gson.toJson(CliResponse(success = false, error = "Log file not found.")))
-          return
-        }
+        output.writeUTF(
+            VectorIPC.gson.toJson(
+                CliResponse(success = false, error = "Continuous log capture is disabled.")))
+        return
       }
 
       // Standard commands go to CliHandler as usual

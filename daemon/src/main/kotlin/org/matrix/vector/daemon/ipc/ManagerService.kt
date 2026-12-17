@@ -37,10 +37,10 @@ import org.matrix.vector.daemon.data.FileSystem
 import org.matrix.vector.daemon.data.ModuleDatabase
 import org.matrix.vector.daemon.data.PreferenceStore
 import org.matrix.vector.daemon.env.Dex2OatServer
-import org.matrix.vector.daemon.env.LogcatMonitor
 import org.matrix.vector.daemon.system.*
 import org.matrix.vector.daemon.utils.InstallerVerifier
 import org.matrix.vector.daemon.utils.PackageOptimizer
+import org.matrix.vector.daemon.utils.SafeMode
 import org.matrix.vector.daemon.utils.RootImplementation
 import org.matrix.vector.daemon.utils.applyXspaceWorkaround
 import org.matrix.vector.daemon.utils.getRealUsers
@@ -283,11 +283,34 @@ object ManagerService : IManagerService.Stub() {
   // never read false, so its switch snapped back on every tap and had to be greyed out. The OR was
   // redundant anyway — `isVerboseLogEnabled()` already defaults to true — so a debug build still
   // logs verbosely out of the box, and now a developer can also turn it off.
+  override fun isDexObfuscationEnabled() = PreferenceStore.isDexObfuscationEnabled()
+
+  override fun setDexObfuscationEnabled(enabled: Boolean) {
+    PreferenceStore.setDexObfuscation(enabled)
+    Log.i(TAG, "Dex obfuscation stored as $enabled; effective after daemon restart")
+  }
+
+  override fun getBlockedScopeRequests(): List<String> =
+      PreferenceStore.getBlockedScopeRequests().sorted()
+
+  override fun unblockScopeRequest(packageName: String): Boolean =
+      PreferenceStore.unblockScopeRequest(packageName)
+
+  override fun isSafeModeEnabled(): Boolean = SafeMode.isEnabled()
+
+  override fun setSafeModeEnabled(enabled: Boolean) = SafeMode.setEnabled(enabled)
+
+  override fun getSafeModeDisabledApps(): List<String> = SafeMode.disabledApps()
+
+  override fun clearSafeModeDisabledApp(app: String): Boolean = SafeMode.clear(app)
+
+  override fun getModuleLoadTiming(packageName: String): String? =
+      ModuleTimingStore.summary(packageName)
+
   override fun isVerboseLogEnabled() = PreferenceStore.isVerboseLogEnabled()
 
   override fun setVerboseLogEnabled(enabled: Boolean) {
     PreferenceStore.setVerboseLog(enabled)
-    if (isVerboseLogEnabled()) LogcatMonitor.startVerbose() else LogcatMonitor.stopVerbose()
   }
 
   override fun getLogParts(verbose: Boolean): List<String> = FileSystem.listLogParts(verbose)
@@ -301,19 +324,12 @@ object ManagerService : IManagerService.Stub() {
    * The part being written on one of the two streams.
    *
    * The two calls this replaces were not symmetric: only the modules one asked
-   * [LogcatMonitor.checkLogFile] to re-open a descriptor the reader had lost. That asymmetry is
-   * kept exactly as it was rather than tidied away, because levelling it either way changes when a
-   * lost descriptor is repaired, and that is a decision about the log rather than about this
-   * merge.
+   * the removed native log reader.
    */
-  override fun getLiveLogPart(verbose: Boolean): ParcelFileDescriptor? {
-    if (!verbose) LogcatMonitor.checkLogFile()
-    val file = if (verbose) LogcatMonitor.getVerboseLog() else LogcatMonitor.getModulesLog()
-    return file?.let { ParcelFileDescriptor.open(it, ParcelFileDescriptor.MODE_READ_ONLY) }
-  }
+  override fun getLiveLogPart(verbose: Boolean): ParcelFileDescriptor? = null
 
   override fun startNewLogPart(verbose: Boolean) {
-    LogcatMonitor.refresh(verbose)
+    // Continuous log capture was removed; there is no live part to rotate.
   }
 
   override fun forceStopPackage(packageName: String, userId: Int) {

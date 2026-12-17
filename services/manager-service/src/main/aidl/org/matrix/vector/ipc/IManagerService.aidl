@@ -73,7 +73,7 @@ interface IManagerService {
      * transaction ids follow declaration order, this number is the only thing standing between a
      * mismatched pair and a call that lands on the wrong method.</p>
      */
-    const int PROTOCOL_VERSION = 3;
+    const int PROTOCOL_VERSION = 4;
 
     /**
      * Which generation of this interface the daemon implements, never below 1.
@@ -799,4 +799,37 @@ interface IManagerService {
 
     /** APatch. */
     const int ROOT_APATCH = 5;
+
+    // ---- advanced settings and diagnostics -----------------------------------------------------
+
+    /** Whether dex obfuscation is stored as enabled; takes effect after the daemon restarts. */
+    boolean isDexObfuscationEnabled();
+
+    /** Persists the dex-obfuscation setting; restart/soft-reboot to apply. */
+    void setDexObfuscationEnabled(boolean enabled);
+
+    /** Packages whose scope requests were blocked with "never ask again". */
+    List<String> getBlockedScopeRequests();
+
+    /** Removes one package from the blocked scope-request list. */
+    boolean unblockScopeRequest(String packageName);
+
+    /** Whether automatic crash safe mode is enabled. Default false. */
+    boolean isSafeModeEnabled();
+
+    /** Enables or disables automatic crash safe mode; disabling clears suppressed apps. */
+    void setSafeModeEnabled(boolean enabled);
+
+    /** Apps currently suppressed by automatic safe mode, as "package:userId". */
+    List<String> getSafeModeDisabledApps();
+
+    /** Clears one app from automatic safe mode suppression. */
+    boolean clearSafeModeDisabledApp(String app);
+
+    /**
+     * Raw on-demand timing aggregate for one module, as
+     * "samples|sumLoadNanos|sumHookNanos|lastLoadNanos|lastHookNanos|hookCount", or null when
+     * no load has been reported since the daemon started.
+     */
+    @nullable String getModuleLoadTiming(String packageName);
 }

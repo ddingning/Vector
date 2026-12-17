@@ -18,18 +18,17 @@ import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.runBlocking
 import org.matrix.vector.daemon.data.ConfigCache
 import org.matrix.vector.daemon.data.FileSystem
 import org.matrix.vector.daemon.env.CliSocketServer
 import org.matrix.vector.daemon.env.Dex2OatServer
-import org.matrix.vector.daemon.env.LogcatMonitor
 import org.matrix.vector.daemon.ipc.BRIDGE_TRANSACTION_CODE
 import org.matrix.vector.daemon.ipc.ManagerService
 import org.matrix.vector.daemon.ipc.SystemServerService
+import org.matrix.vector.daemon.system.ServiceWaiters
 import org.matrix.vector.daemon.utils.applyNotificationWorkaround
+import org.matrix.vector.daemon.utils.applySqliteHelperWorkaround
 
 private const val TAG = "VectorDaemon"
 private const val ACTION_SEND_BINDER = 1
@@ -109,21 +108,25 @@ object VectorDaemon {
     Process.setThreadPriority(Process.THREAD_PRIORITY_FOREGROUND)
     @Suppress("DEPRECATION") Looper.prepareMainLooper()
 
+    // Apply the stored dex-obfuscation setting before any module or preload can read the DEX.
+    applySqliteHelperWorkaround()
+    val dexObfuscate = ManagerService.isDexObfuscationEnabled()
+    ConfigCache.applyDexObfuscation(dexObfuscate)
+
     // Squat on the proxy service name immediately, which creates the early IPC channel of
     // FrameworkService for our Zygisk module during system_server specialization.
     SystemServerService.registerProxyService(proxyServiceName)
 
     // Start Environmental Daemons
-    LogcatMonitor.start()
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) Dex2OatServer.start()
     CliSocketServer.start()
-
-    // Preload Framework DEX in the background
-    scope.launch { FileSystem.getPreloadDex(ConfigCache.state.isDexObfuscateEnabled) }
 
     // Initializes system frameworks inside the daemon process
     ActivityThread.systemMain()
     DdmHandleAppName.setAppName("org.matrix.vector.daemon", 0)
+
+    // Preload Framework DEX in the background
+    scope.launch { FileSystem.getPreloadDex(dexObfuscate) }
 
     // Wait for Android core services
     waitForSystemService("package")
@@ -138,24 +141,16 @@ object VectorDaemon {
     // to do so while we still have root. On a successful injection a binder thread opens it for
     // us during specialization, but when the injection fails nothing else has, and the daemon
     // used to die here on an unreadable preference.
-    val isVerboseLog = ManagerService.isVerboseLogEnabled()
-
     // Setup IPC channel for applications by injecting DaemonService binder
     sendToBridge(VectorService.asBinder(), false)
-
-    if (!isVerboseLog) {
-      LogcatMonitor.stopVerbose()
-    }
 
     Looper.loop()
     throw RuntimeException("Main thread loop unexpectedly exited")
   }
 
-  private fun waitForSystemService(name: String) = runBlocking {
-    while (ServiceManager.getService(name) == null) {
-      Log.i(TAG, "Waiting system service: $name for 1s")
-      delay(1000)
-    }
+  private fun waitForSystemService(name: String) {
+    Log.i(TAG, "Waiting for system service: $name")
+    ServiceWaiters.await(name)
   }
 
   // The bridge is setup in `system_server` via Zygisk API
@@ -168,15 +163,8 @@ object VectorDaemon {
     Os.seteuid(0)
 
     runCatching {
-          var bridgeService: IBinder?
           if (isRestart) Log.w(TAG, "system_server restarted...")
-
-          while (true) {
-            bridgeService = ServiceManager.getService(bridgeServiceName)
-            if (bridgeService?.pingBinder() == true) break
-            Log.i(TAG, "`$bridgeServiceName` service not ready, waiting 1s...")
-            Thread.sleep(1000)
-          }
+          val bridgeService: IBinder = ServiceWaiters.await(bridgeServiceName)
 
           // Setup death recipient to handle system_server crashes
           val deathRecipient =
@@ -223,7 +211,6 @@ object VectorDaemon {
               reply.recycle()
             }
             Log.w(TAG, "No response from bridge, retrying...")
-            Thread.sleep(1000)
           }
 
           if (success) {
