@@ -45,46 +45,11 @@
     <string name="info_not_injected">غير محقون</string>
     <string name="status_notification">إشعار الحالة</string>
     <string name="status_notification_summary">إشعار دائم يبيّن أن Vector يعمل.</string>
-    <string name="home_quarter_title">النشاط الأخير</string>
-    <plurals name="home_commit_count">
-        <item quantity="zero">لا إيداعات</item>
-        <item quantity="one">إيداع واحد</item>
-        <item quantity="two">إيداعان</item>
-        <item quantity="few">%1$d إيداعات</item>
-        <item quantity="many">%1$d إيداعًا</item>
-        <item quantity="other">%1$d إيداع</item>
-    </plurals>
-    <plurals name="home_people_count">
-        <item quantity="zero">من لا أحد</item>
-        <item quantity="one">من شخص واحد</item>
-        <item quantity="two">من شخصين</item>
-        <item quantity="few">من %1$d أشخاص</item>
-        <item quantity="many">من %1$d شخصًا</item>
-        <item quantity="other">من %1$d شخص</item>
-    </plurals>
-    <string name="home_since">منذ %1$s</string>
-    <string name="home_no_activity">لا إيداعات في الأشهر الستة الأخيرة.</string>
-    <string name="home_loading_activity">جارٍ تحميل النشاط الأخير…</string>
-    <string name="home_offline">يُعرض النشاط المحفوظ — تعذّر الوصول إلى GitHub.</string>
-    <string name="home_bumps">%1$d تحديثات للاعتماديات</string>
     <string name="home_contribute">شارِك</string>
     <string name="home_test_canary">جرّب Canary</string>
     <string name="home_open_issue">أبلغ عن مشكلة</string>
     <string name="home_discussions">النقاشات</string>
     <string name="home_review_prs">راجِع تغييرًا</string>
-
-    <string name="home_with_coauthor">%1$s و%2$s</string>
-    <string name="home_with_coauthors">%1$s و%2$d آخرين</string>
-
-    <string name="home_month_stats">%1$s · %2$s</string>
-    <plurals name="home_people_count_plain">
-        <item quantity="zero">لا أحد</item>
-        <item quantity="one">شخص واحد</item>
-        <item quantity="two">شخصان</item>
-        <item quantity="few">%1$d أشخاص</item>
-        <item quantity="many">%1$d شخصًا</item>
-        <item quantity="other">%1$d شخص</item>
-    </plurals>
 
     <plurals name="home_commits_ahead">
         <item quantity="zero">لا شيء أحدث من نسختك</item>
@@ -95,15 +60,6 @@
         <item quantity="other">%1$d إيداع أحدث من نسختك</item>
     </plurals>
     <string name="home_your_build">نسختك %1$d</string>
-    <plurals name="home_quiet_days">
-        <item quantity="zero">دون هدوء</item>
-        <item quantity="one">يوم هدوء</item>
-        <item quantity="two">يومان من الهدوء</item>
-        <item quantity="few">%1$d أيام هدوء</item>
-        <item quantity="many">%1$d يومًا من الهدوء</item>
-        <item quantity="other">%1$d يوم هدوء</item>
-    </plurals>
-
     <string name="appearance_title">المظهر</string>
     <string name="appearance_theme">السمة</string>
     <string name="appearance_theme_system">حسب النظام</string>
@@ -156,15 +112,6 @@
     <string name="settings_floating_nav">تنقّل عائم</string>
     <string name="settings_floating_nav_summary">يستعيض عن الشريط بكرة صغيرة يمكن سحبها إلى أي مكان. المس مطوّلًا لنشر الأقسام، أو انقر لإبقائها مفتوحة.</string>
 
-    <string name="settings_activity">تدفّق النشاط</string>
-    <plurals name="settings_window_months">
-        <item quantity="zero">بلا أشهر</item>
-        <item quantity="one">آخر شهر</item>
-        <item quantity="two">آخر شهرين</item>
-        <item quantity="few">آخر %1$d أشهر</item>
-        <item quantity="many">آخر %1$d شهرًا</item>
-        <item quantity="other">آخر %1$d شهر</item>
-    </plurals>
     <string name="settings_open_externally">فتح الروابط في المتصفح</string>
     <string name="settings_open_externally_summary">عند الإيقاف: تُفتح صفحات GitHub داخل Vector.</string>
 
@@ -279,10 +226,7 @@
     <string name="canary_build">canary %1$d</string>
     <string name="canary_report_title">هل وجدت شيئًا؟</string>
     <string name="canary_report_body">سوء تصرّف نسخة canary هو تحديدًا سبب تشغيلها — والتبليغ هو ما يحوّله إلى إصلاح. خذ ملف ZIP من نوع Debug إن كنت تتعقّب علة: فهو يسجّل أكثر بكثير، وهو ما يحتاجه أي تبليغ.</string>
-    <string name="home_contributors_by_commits">الأكثر إيداعًا</string>
-    <string name="home_contributors_by_recent">الأحدث</string>
     <string name="scope_recommended_only">ما تطلبه الوحدة</string>
-    <string name="home_resting">استراحة — نشاط محفوظ. اسحب للتحديث.</string>
     <string name="report_title">قبل أن تُبلِغ</string>
     <string name="report_step_canary">جرّب أحدث canary أولًا</string>
     <string name="report_step_canary_body">قد تكون المشكلة قد أُصلحت، وإصدار التنقيح هو ما يحتاجه المشرفون لمساعدتك. ابقَ على master — إصدارات طلبات السحب غير مستقرة.</string>
@@ -331,15 +275,7 @@
     <string name="update_rollback">الرجوع</string>
     <string name="update_reinstall">إعادة التثبيت</string>
     <string name="update_rollback_warning">أقدم من المثبَّت. إن كانت قاعدة بياناته أقدم، فالرجوع يعيد ضبط الوحدات المفعّلة ونطاقاتها — انسخ وحداتك احتياطيًا أولًا.</string>
-    <string name="settings_window_all">منذ البداية</string>
     <string name="update_diverged">رقم الإصدار نفسه لكن البناء مختلف — ما يعمل الآن لم يُبنَ من هذا الإصدار</string>
-    <string name="home_filter_clear">عرض الكل</string>
-    <string name="home_filter_remove">إيقاف العرض المقتصر على %1$s</string>
-    <string name="home_history_loading">الرجوع إلى ما هو أقدم…</string>
-    <string name="home_history_more">تحميل الإيداعات الأقدم</string>
-    <string name="home_history_beginning">حيث بدأ كل شيء، %1$s</string>
-    <string name="home_scroll_top">العودة إلى الأعلى</string>
-    <string name="home_scroll_down">الشاشة التالية</string>
     <string name="action_not_in_store">غير موجود في المتجر</string>
     <string name="action_not_in_store_summary">لا يمكن التحقق من تحديثات هذه الوحدة</string>
     <string name="action_update_to">التحديث إلى %1$s</string>
@@ -368,8 +304,6 @@
         <item quantity="one">تعذّر تحديث وحدة %1$d</item>
         <item quantity="other">تعذّر تحديث %1$d وحدات</item>
     </plurals>
-    <string name="home_window_changed">يتم عرض النشاط المحفوظ للنطاق الجديد — اسحب للتحديث</string>
-    <string name="home_history_window_end">هذا كل ما في هذا النطاق</string>
     <string name="update_same_number">الرقم نفسه، إصدار آخر</string>
     <string name="modules_load_no_apk">مفعّلة، لكن لم يعثر الإطار على حزمة APK لتحميلها.</string>
     <string name="modules_load_unusable">مفعّلة، لكن تعذّر على الإطار تحميلها. إنها لا تعمل.</string>
@@ -476,4 +410,14 @@
     <string name="action_install_other_user_prompt_app">اختر المستخدم الذي تريد تثبيت هذا التطبيق له.</string>
     <string name="action_installed_other_user">تم التثبيت لـ %1$s.</string>
     <string name="action_install_other_user_failed">تعذّر التثبيت لـ %1$s.</string>
-</resources>
+    <string name="advanced_settings">Advanced settings</string>
+    <string name="dex_obfuscation">DEX obfuscation</string>
+    <string name="dex_obfuscation_summary">Randomize framework class names. Takes effect after a reboot or soft reboot.</string>
+    <string name="safe_mode">Crash safe mode</string>
+    <string name="safe_mode_summary">Automatically stop injecting modules into an app after 3 crashes within 60 seconds. Off by default; clear an app below to re-enable it.</string>
+    <string name="blocked_scope_requests">Blocked scope requests</string>
+    <string name="safe_mode_disabled_apps">Safe-mode disabled apps</string>
+    <string name="unblock">Unblock</string>
+    <string name="clear">Clear</string>
+    <string name="module_load_timing_value">Load avg %1$s ms · last %2$s ms · hook install avg %3$s ms (%4$d hooks in last load, %5$d samples)</string>
+    </resources>

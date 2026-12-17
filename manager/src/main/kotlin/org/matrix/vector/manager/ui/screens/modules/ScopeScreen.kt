@@ -206,6 +206,7 @@ fun ScopeScreen(
     // past. Asked once, then believed.
     var strandWarned by remember { mutableStateOf(false) }
     val frameworkRestartNeeded by viewModel.frameworkRestartNeeded.collectAsStateWithLifecycle()
+    val rawLoadTiming by viewModel.moduleLoadTiming.collectAsStateWithLifecycle()
 
     val staticScopeNotice = stringResource(R.string.scope_static)
     val applied = stringResource(R.string.scope_applied)
@@ -241,6 +242,7 @@ fun ScopeScreen(
     // what the table held when it opened. See `refreshSavedScope` for who else writes it.
     LifecycleResumeEffect(packageName, userId) {
         viewModel.refreshSavedScope()
+        viewModel.refreshLoadTiming()
         onPauseOrDispose {}
     }
 
@@ -388,6 +390,24 @@ fun ScopeScreen(
                     reversed = reversed,
                     onSort = viewModel::setSort,
                     onReverse = viewModel::toggleReverse,
+                )
+            }
+
+            val timing = remember(rawLoadTiming) { parseLoadTiming(rawLoadTiming) }
+            if (timing != null) {
+                Text(
+                    text =
+                        stringResource(
+                            R.string.module_load_timing_value,
+                            formatMillis(timing.avgLoadMs),
+                            formatMillis(timing.lastLoadMs),
+                            formatMillis(timing.avgHookMs),
+                            timing.hookCount,
+                            timing.samples,
+                        ),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = 24.dp, vertical = 4.dp),
                 )
             }
 
@@ -1089,3 +1109,32 @@ private fun ScopeSort.labelRes(): Int =
         ScopeSort.InstallTime -> R.string.scope_sort_installed
         ScopeSort.UpdateTime -> R.string.scope_sort_updated
     }
+
+
+private data class LoadTiming(
+    val samples: Int,
+    val avgLoadMs: Double,
+    val avgHookMs: Double,
+    val lastLoadMs: Double,
+    val hookCount: Int,
+)
+
+private fun parseLoadTiming(raw: String?): LoadTiming? {
+    val parts = raw?.split('|') ?: return null
+    if (parts.size < 6) return null
+    val samples = parts[0].toIntOrNull() ?: return null
+    val sumLoad = parts[1].toLongOrNull() ?: return null
+    val sumHook = parts[2].toLongOrNull() ?: return null
+    val lastLoad = parts[3].toLongOrNull() ?: return null
+    val hookCount = parts[5].toIntOrNull() ?: 0
+    if (samples <= 0) return null
+    return LoadTiming(
+        samples = samples,
+        avgLoadMs = sumLoad / samples / 1_000_000.0,
+        avgHookMs = sumHook / samples / 1_000_000.0,
+        lastLoadMs = lastLoad / 1_000_000.0,
+        hookCount = hookCount,
+    )
+}
+
+private fun formatMillis(value: Double): String = String.format(java.util.Locale.US, "%.1f", value)

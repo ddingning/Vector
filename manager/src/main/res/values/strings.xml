@@ -93,30 +93,7 @@
     <string name="force_launcher_icons">Stop apps hiding their launcher icons</string>
     <string name="force_launcher_icons_summary">Since Android 10, an app that hides its own launcher icon gets one back that opens its app info page. Turn this off to let it stay hidden — your launcher may not catch up until it restarts. Apps that never had a launcher icon, including most modules, are unaffected.</string>
     <!-- Home: the community feed -->
-    <string name="home_quarter_title">Recent activity</string>
     <!-- Example: "7 commits by 4 people" -->
-    <plurals name="home_commit_count">
-        <item quantity="one">%1$d commit</item>
-        <item quantity="other">%1$d commits</item>
-    </plurals>
-    <plurals name="home_people_count">
-        <item quantity="one">by %1$d person</item>
-        <item quantity="other">by %1$d people</item>
-    </plurals>
-    <string name="home_since">since %1$s</string>
-    <string name="home_filter_clear">Show all</string>
-    <string name="home_filter_remove">Stop showing only %1$s</string>
-    <string name="home_scroll_top">Back to top</string>
-    <string name="home_scroll_down">Next screen</string>
-    <string name="home_history_loading">Reaching further back…</string>
-    <string name="home_history_more">Load earlier commits</string>
-    <string name="home_history_window_end">That is everything in this range</string>
-    <string name="home_history_beginning">Where it began, %1$s</string>
-    <string name="home_no_activity">No commits in the last six months.</string>
-    <string name="home_loading_activity">Loading recent activity…</string>
-    <string name="home_window_changed">Showing saved activity for the new range — pull to refresh</string>
-    <string name="home_offline">Showing saved activity — could not reach GitHub.</string>
-    <string name="home_bumps">%1$d dependency updates</string>
     <string name="home_contribute">Take part</string>
     <string name="home_test_canary">Try a canary</string>
     <string name="home_open_issue">Report a problem</string>
@@ -124,26 +101,12 @@
     <string name="home_review_prs">Review a change</string>
 
     <!-- Joins a commit's author with its co-authors, e.g. "Leaf-lsgtky &amp; Qing" -->
-    <string name="home_with_coauthor">%1$s &amp; %2$s</string>
-    <string name="home_with_coauthors">%1$s &amp; %2$d others</string>
-
-    <string name="home_month_stats">%1$s · %2$s</string>
-    <plurals name="home_people_count_plain">
-        <item quantity="one">%1$d person</item>
-        <item quantity="other">%1$d people</item>
-    </plurals>
-
     <!-- The rail's "you are here" marker -->
     <plurals name="home_commits_ahead">
         <item quantity="one">%1$d commit newer than yours</item>
         <item quantity="other">%1$d commits newer than yours</item>
     </plurals>
     <string name="home_your_build">your build %1$d</string>
-    <plurals name="home_quiet_days">
-        <item quantity="one">%1$d day quiet</item>
-        <item quantity="other">%1$d days quiet</item>
-    </plurals>
-
     <!-- Home appearance sheet. Settings live beside what they change, not in one heap. -->
     <string name="appearance_title">Appearance</string>
     <string name="appearance_theme">Theme</string>
@@ -225,11 +188,6 @@
     <string name="settings_floating_nav_summary">Replaces the bar with a small ball you can drag anywhere. Hold it to fan the panels out, or tap it to keep them open.</string>
 
     <!-- Settings: activity feed -->
-    <string name="settings_activity">Activity feed</string>
-    <plurals name="settings_window_months">
-        <item quantity="one">Last %1$d month</item>
-        <item quantity="other">Last %1$d months</item>
-    </plurals>
     <string name="settings_open_externally">Open links in a browser</string>
     <string name="settings_open_externally_summary">Off: GitHub pages open inside Vector.</string>
 
@@ -385,10 +343,7 @@
     <string name="canary_build">canary %1$d</string>
     <string name="canary_report_title">Found something?</string>
     <string name="canary_report_body">A canary that misbehaves is the whole point of running one — a report is what turns it into a fix. Take the Debug zip if you are chasing a bug: it logs far more, and it is what a report needs.</string>
-    <string name="home_contributors_by_commits">Most commits</string>
-    <string name="home_contributors_by_recent">Most recent</string>
     <string name="scope_recommended_only">What the module asks for</string>
-    <string name="home_resting">Taking a rest — saved activity. Pull to refresh.</string>
     <string name="report_title">Before you report</string>
     <string name="report_step_canary">Try the latest canary first</string>
     <string name="report_step_canary_body">It may already be fixed, and a debug build is what maintainers need to help you. Stay on master — pull-request builds are unstable.</string>
@@ -439,7 +394,6 @@
     <string name="update_rollback">Roll back</string>
     <string name="update_reinstall">Reinstall</string>
     <string name="update_rollback_warning">Older than what you have. If it uses an older database, rolling back resets which modules are on and what they hook — back your modules up first.</string>
-    <string name="settings_window_all">From the start</string>
     <string name="update_diverged">Same version number, different build — what is running was not built from this release</string>
     <string name="scope_framework_restart_title">The framework has not picked this up yet</string>
     <string name="scope_framework_restart_body">System Framework is loaded once, when Android starts it. This change reaches it only when the framework restarts — every running app closes, and the phone itself stays on.</string>
@@ -476,4 +430,14 @@
     <string name="action_install_other_user_prompt_app">Choose the user to install this app for.</string>
     <string name="action_installed_other_user">Installed for %1$s.</string>
     <string name="action_install_other_user_failed">Could not install for %1$s.</string>
-</resources>
+    <string name="advanced_settings">Advanced settings</string>
+    <string name="dex_obfuscation">DEX obfuscation</string>
+    <string name="dex_obfuscation_summary">Randomize framework class names. Takes effect after a reboot or soft reboot.</string>
+    <string name="safe_mode">Crash safe mode</string>
+    <string name="safe_mode_summary">Automatically stop injecting modules into an app after 3 crashes within 60 seconds. Off by default; clear an app below to re-enable it.</string>
+    <string name="blocked_scope_requests">Blocked scope requests</string>
+    <string name="safe_mode_disabled_apps">Safe-mode disabled apps</string>
+    <string name="unblock">Unblock</string>
+    <string name="clear">Clear</string>
+    <string name="module_load_timing_value">Load avg %1$s ms · last %2$s ms · hook install avg %3$s ms (%4$d hooks in last load, %5$d samples)</string>
+    </resources>

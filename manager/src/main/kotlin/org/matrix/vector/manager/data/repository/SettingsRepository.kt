@@ -75,16 +75,6 @@ class SettingsRepository(context: Context) : StoreSettings, NetworkSettings {
     // --- Home activity feed ---
 
     /**
-     * How far back the Home activity feed reaches, in months.
-     *
-     * Six is the default: long enough that a quiet stretch does not read as a dead project, short
-     * enough that the contributor row still moves. A busy fork may want less, someone tracking a
-     * slow-moving release may want more, so it is theirs to set.
-     */
-    private val _activityWindowMonths = MutableStateFlow(prefs.getInt("activity_window_months", 6))
-    val activityWindowMonths: StateFlow<Int> = _activityWindowMonths.asStateFlow()
-
-    /**
      * Whether GitHub links leave the app.
      *
      * Off by default: the built-in viewer keeps the user in Vector, which matters most in
@@ -146,22 +136,6 @@ class SettingsRepository(context: Context) : StoreSettings, NetworkSettings {
     fun setScopeSortReversed(reversed: Boolean) {
         prefs.edit().putBoolean("scope_sort_reversed", reversed).apply()
         _scopeSortReversed.value = reversed
-    }
-
-    /**
-     * How the contributor row is ordered: by how much someone has done, or by how recently.
-     *
-     * Both are honest and they honour different people. Volume puts the maintainer first forever,
-     * which is accurate and unchanging; recency puts whoever last landed something at the front,
-     * which is what makes a first contribution visible the day it happens.
-     */
-    private val _contributorOrder =
-        MutableStateFlow(prefs.getString("contributor_order", "commits") ?: "commits")
-    val contributorOrder: StateFlow<String> = _contributorOrder.asStateFlow()
-
-    fun setContributorOrder(key: String) {
-        prefs.edit().putString("contributor_order", key).apply()
-        _contributorOrder.value = key
     }
 
     /**
@@ -297,11 +271,6 @@ class SettingsRepository(context: Context) : StoreSettings, NetworkSettings {
     fun setHeaderAmbience(key: String) {
         prefs.edit().putString("header_ambience", key).apply()
         _headerAmbience.value = key
-    }
-
-    fun setActivityWindowMonths(months: Int) {
-        prefs.edit().putInt("activity_window_months", months).apply()
-        _activityWindowMonths.value = months
     }
 
     fun setOpenLinksExternally(enabled: Boolean) {

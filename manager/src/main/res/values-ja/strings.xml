@@ -45,40 +45,16 @@
     <string name="info_not_injected">注入されていません</string>
     <string name="status_notification">ステータス通知</string>
     <string name="status_notification_summary">Vector が実行中であることを示す常時表示の通知です。</string>
-    <string name="home_quarter_title">最近のアクティビティ</string>
-    <plurals name="home_commit_count">
-        <item quantity="other">コミット数: %1$d</item>
-    </plurals>
-    <plurals name="home_people_count">
-        <item quantity="other">人数: %1$d</item>
-    </plurals>
-    <string name="home_since">%1$s 以降</string>
-    <string name="home_no_activity">過去 6 ヶ月間、コミットはありません。</string>
-    <string name="home_loading_activity">最近のアクティビティを読み込んでいます…</string>
-    <string name="home_offline">保存されたアクティビティを表示しています — GitHub に接続できませんでした。</string>
-    <string name="home_bumps">依存関係の更新: %1$d 件</string>
     <string name="home_contribute">参加</string>
     <string name="home_test_canary">Canary を試す</string>
     <string name="home_open_issue">問題を報告</string>
     <string name="home_discussions">ディスカッション</string>
     <string name="home_review_prs">プルリクエストを確認</string>
 
-    <string name="home_with_coauthor">%1$s と %2$s</string>
-    <string name="home_with_coauthors">%1$s とほか %2$d 名</string>
-
-    <string name="home_month_stats">%1$s・%2$s</string>
-    <plurals name="home_people_count_plain">
-        <item quantity="other">%1$d 人</item>
-    </plurals>
-
     <plurals name="home_commits_ahead">
         <item quantity="other">あなたのコミットより新しいもの: %1$d 件</item>
     </plurals>
     <string name="home_your_build">お使いのビルド %1$d</string>
-    <plurals name="home_quiet_days">
-        <item quantity="other">アクティビティなし: %1$d 日間</item>
-    </plurals>
-
     <string name="appearance_title">外観</string>
     <string name="appearance_theme">テーマ</string>
     <string name="appearance_theme_system">システムの設定に従う</string>
@@ -131,10 +107,6 @@
     <string name="settings_floating_nav">フローティングナビゲーション</string>
     <string name="settings_floating_nav_summary">バーの代わりに、どこへでもドラッグできる小さなボールを表示します。長押しするとパネルが扇状に開き、タップすると開いたままの状態になります。</string>
 
-    <string name="settings_activity">活動フィード</string>
-    <plurals name="settings_window_months">
-        <item quantity="other">直近 %1$d か月</item>
-    </plurals>
     <string name="settings_open_externally">リンクをブラウザで開く</string>
     <string name="settings_open_externally_summary">オフのとき、GitHub のページは Vector 内で開きます。</string>
 
@@ -229,10 +201,7 @@
     <string name="canary_build">Canary %1$d</string>
     <string name="canary_report_title">何か見つけましたか？</string>
     <string name="canary_report_body">Canary 版を運用する最大の意義は、あえて不具合を起こさせることにあります。報告があって初めて、それが修正へとつながるのです。バグを追跡する際はデバッグの ZIP を使用してください。詳細なログが記録されるため、報告に必要な情報が得られます。</string>
-    <string name="home_contributors_by_commits">コミット数順</string>
-    <string name="home_contributors_by_recent">最近の順</string>
     <string name="scope_recommended_only">モジュールが要求したもの</string>
-    <string name="home_resting">お休み中 — 保存されたアクティビティを表示しています。下にスワイプすると更新します。</string>
     <string name="report_title">報告する前に</string>
     <string name="report_step_canary">まず最新の Canary を試す</string>
     <string name="report_step_canary_body">すでに修正されている可能性があり、メンテナが問題を調査や支援をするにはデバッグビルドが必要です。master ブランチを使い続けてください (プルリクエストのビルドは不安定なため)。</string>
@@ -281,15 +250,7 @@
     <string name="update_rollback">戻す</string>
     <string name="update_reinstall">再インストール</string>
     <string name="update_rollback_warning">現在お使いのものより古いバージョンです。古いデータベースを使用する場合、ロールバックを行うと有効になっているモジュールやそれらがフックしている設定がリセットされます。そのため、事前にモジュールのバックアップを取ってください。</string>
-    <string name="settings_window_all">最初から</string>
     <string name="update_diverged">バージョン番号は同じですが、ビルドが異なります。現在実行中のものは、このリリースからビルドされたものではありません。</string>
-    <string name="home_filter_clear">すべて表示</string>
-    <string name="home_filter_remove">%1$s のみ表示するのを解除</string>
-    <string name="home_history_loading">さらに過去へ…</string>
-    <string name="home_history_more">以前のコミットを読み込む</string>
-    <string name="home_history_beginning">履歴の開始: %1$s</string>
-    <string name="home_scroll_top">先頭に戻る</string>
-    <string name="home_scroll_down">次の画面へ</string>
     <string name="action_not_in_store">リポジトリにはありません</string>
     <string name="action_not_in_store_summary">このモジュールの更新を確認できません</string>
     <string name="action_update_to">%1$s に更新</string>
@@ -315,8 +276,6 @@
     <plurals name="modules_update_failed">
         <item quantity="other">%1$d 個のモジュールを更新できませんでした</item>
     </plurals>
-    <string name="home_window_changed">新しい期間の保存されたアクティビティを表示しています — 引っ張って更新</string>
-    <string name="home_history_window_end">この期間の履歴は以上です</string>
     <string name="update_same_number">同じ番号、別のビルド</string>
     <string name="modules_load_no_apk">有効になっていますが、フレームワークは読み込む APK を見つけられませんでした。</string>
     <string name="modules_load_unusable">有効になっていますが、フレームワークが読み込めませんでした。動作していません。</string>
@@ -411,4 +370,14 @@
     <string name="action_install_other_user_prompt_app">このアプリをインストールするユーザーを選択してください。</string>
     <string name="action_installed_other_user">%1$s にインストールしました。</string>
     <string name="action_install_other_user_failed">%1$s にインストールできませんでした。</string>
-</resources>
+    <string name="advanced_settings">Advanced settings</string>
+    <string name="dex_obfuscation">DEX obfuscation</string>
+    <string name="dex_obfuscation_summary">Randomize framework class names. Takes effect after a reboot or soft reboot.</string>
+    <string name="safe_mode">Crash safe mode</string>
+    <string name="safe_mode_summary">Automatically stop injecting modules into an app after 3 crashes within 60 seconds. Off by default; clear an app below to re-enable it.</string>
+    <string name="blocked_scope_requests">Blocked scope requests</string>
+    <string name="safe_mode_disabled_apps">Safe-mode disabled apps</string>
+    <string name="unblock">Unblock</string>
+    <string name="clear">Clear</string>
+    <string name="module_load_timing_value">Load avg %1$s ms · last %2$s ms · hook install avg %3$s ms (%4$d hooks in last load, %5$d samples)</string>
+    </resources>

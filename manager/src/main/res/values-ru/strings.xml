@@ -41,38 +41,11 @@
     <string name="info_not_injected">Не внедрён</string>
     <string name="status_notification">Уведомление о состоянии</string>
     <string name="status_notification_summary">Постоянное уведомление о том, что Vector работает.</string>
-    <string name="home_quarter_title">Недавняя активность</string>
-    <plurals name="home_commit_count">
-        <item quantity="one">%1$d коммит</item>
-        <item quantity="few">%1$d коммита</item>
-        <item quantity="many">%1$d коммитов</item>
-        <item quantity="other">%1$d коммитов</item>
-    </plurals>
-    <plurals name="home_people_count">
-        <item quantity="one">от %1$d человека</item>
-        <item quantity="few">от %1$d человек</item>
-        <item quantity="many">от %1$d человек</item>
-        <item quantity="other">от %1$d человек</item>
-    </plurals>
-    <string name="home_since">с %1$s</string>
-    <string name="home_no_activity">За последние полгода коммитов не было.</string>
-    <string name="home_loading_activity">Загрузка недавней активности…</string>
-    <string name="home_offline">Показана сохранённая лента — GitHub недоступен.</string>
-    <string name="home_bumps">%1$d обновлений зависимостей</string>
     <string name="home_contribute">Присоединиться</string>
     <string name="home_test_canary">Попробовать canary</string>
     <string name="home_open_issue">Сообщить о проблеме</string>
     <string name="home_discussions">Обсуждения</string>
     <string name="home_review_prs">Просмотреть изменения</string>
-    <string name="home_with_coauthor">%1$s и %2$s</string>
-    <string name="home_with_coauthors">%1$s и ещё %2$d</string>
-    <string name="home_month_stats">%1$s · %2$s</string>
-    <plurals name="home_people_count_plain">
-        <item quantity="one">%1$d человек</item>
-        <item quantity="few">%1$d человека</item>
-        <item quantity="many">%1$d человек</item>
-        <item quantity="other">%1$d человек</item>
-    </plurals>
     <plurals name="home_commits_ahead">
         <item quantity="one">на %1$d коммит новее вашей</item>
         <item quantity="few">на %1$d коммита новее вашей</item>
@@ -80,12 +53,6 @@
         <item quantity="other">на %1$d коммитов новее вашей</item>
     </plurals>
     <string name="home_your_build">ваша сборка %1$d</string>
-    <plurals name="home_quiet_days">
-        <item quantity="one">%1$d день тишины</item>
-        <item quantity="few">%1$d дня тишины</item>
-        <item quantity="many">%1$d дней тишины</item>
-        <item quantity="other">%1$d дней тишины</item>
-    </plurals>
     <string name="appearance_title">Оформление</string>
     <string name="appearance_theme">Тема</string>
     <string name="appearance_theme_system">Как в системе</string>
@@ -134,13 +101,6 @@
     <string name="settings_floating_nav">Плавающая навигация</string>
     <string name="settings_floating_nav_summary">Заменяет панель навигации маленьким шариком, который можно перетащить куда угодно. Удерживайте его, чтобы развернуть разделы веером, или коснитесь, чтобы они остались открытыми.</string>
 
-    <string name="settings_activity">Лента активности</string>
-    <plurals name="settings_window_months">
-        <item quantity="one">Последний %1$d месяц</item>
-        <item quantity="few">Последние %1$d месяца</item>
-        <item quantity="many">Последние %1$d месяцев</item>
-        <item quantity="other">Последние %1$d месяцев</item>
-    </plurals>
     <string name="settings_open_externally">Открывать ссылки в браузере</string>
     <string name="settings_open_externally_summary">Выключено: страницы GitHub открываются внутри Vector.</string>
     <string name="scope_use_recommended">Взять то, что просит модуль</string>
@@ -241,10 +201,7 @@
     <string name="canary_build">canary %1$d</string>
     <string name="canary_report_title">Что-то нашли?</string>
     <string name="canary_report_body">Сбой в canary — именно то, ради чего её и запускают: отчёт превращает его в исправление. Если вы ищете ошибку, берите Debug-архив: он пишет намного больше, и это как раз то, что нужно для отчёта.</string>
-    <string name="home_contributors_by_commits">По числу коммитов</string>
-    <string name="home_contributors_by_recent">По давности</string>
     <string name="scope_recommended_only">То, что просит модуль</string>
-    <string name="home_resting">Передышка — показана сохранённая лента. Потяните, чтобы обновить.</string>
     <string name="report_title">Прежде чем сообщать</string>
     <string name="report_step_canary">Сначала попробуйте свежую canary-сборку</string>
     <string name="report_step_canary_body">Возможно, это уже исправлено, а сопровождающим для помощи нужна отладочная сборка. Берите сборки из master — сборки из pull request нестабильны.</string>
@@ -294,15 +251,7 @@
     <string name="update_rollback">Откатить</string>
     <string name="update_reinstall">Переустановить</string>
     <string name="update_rollback_warning">Старее установленной. Если у неё более старая база, откат сбросит, какие модули включены и что они перехватывают — сначала сделайте резервную копию.</string>
-    <string name="settings_window_all">С самого начала</string>
     <string name="update_diverged">Тот же номер версии, но другая сборка — запущенное собрано не из этого выпуска</string>
-    <string name="home_filter_clear">Показать все</string>
-    <string name="home_filter_remove">Больше не показывать только %1$s</string>
-    <string name="home_history_loading">Идём дальше в прошлое…</string>
-    <string name="home_history_more">Загрузить более ранние коммиты</string>
-    <string name="home_history_beginning">Здесь всё началось, %1$s</string>
-    <string name="home_scroll_top">Наверх</string>
-    <string name="home_scroll_down">Следующий экран</string>
     <string name="action_not_in_store">Нет в репозитории</string>
     <string name="action_not_in_store_summary">Обновления этого модуля проверить нельзя</string>
     <string name="action_update_to">Обновить до %1$s</string>
@@ -331,8 +280,6 @@
         <item quantity="one">Не удалось обновить %1$d модуль</item>
         <item quantity="other">Не удалось обновить %1$d модулей</item>
     </plurals>
-    <string name="home_window_changed">Показана сохранённая активность за новый период — потяните, чтобы обновить</string>
-    <string name="home_history_window_end">Это всё за этот период</string>
     <string name="update_same_number">Тот же номер, другая сборка</string>
     <string name="modules_load_no_apk">Включён, но фреймворк не нашёл его APK для загрузки.</string>
     <string name="modules_load_unusable">Включён, но фреймворк не смог его загрузить. Он не работает.</string>
@@ -437,4 +384,14 @@
     <string name="action_install_other_user_prompt_app">Выберите пользователя, для которого установить приложение.</string>
     <string name="action_installed_other_user">Установлено для %1$s.</string>
     <string name="action_install_other_user_failed">Не удалось установить для %1$s.</string>
-</resources>
+    <string name="advanced_settings">Advanced settings</string>
+    <string name="dex_obfuscation">DEX obfuscation</string>
+    <string name="dex_obfuscation_summary">Randomize framework class names. Takes effect after a reboot or soft reboot.</string>
+    <string name="safe_mode">Crash safe mode</string>
+    <string name="safe_mode_summary">Automatically stop injecting modules into an app after 3 crashes within 60 seconds. Off by default; clear an app below to re-enable it.</string>
+    <string name="blocked_scope_requests">Blocked scope requests</string>
+    <string name="safe_mode_disabled_apps">Safe-mode disabled apps</string>
+    <string name="unblock">Unblock</string>
+    <string name="clear">Clear</string>
+    <string name="module_load_timing_value">Load avg %1$s ms · last %2$s ms · hook install avg %3$s ms (%4$d hooks in last load, %5$d samples)</string>
+    </resources>

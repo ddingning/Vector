@@ -314,6 +314,34 @@ class FakeManagerService(
 
     override fun setIncludeNewApps(packageName: String?, userId: Int, enable: Boolean): Boolean =
         real?.setIncludeNewApps(packageName, userId, enable) ?: false
+
+    override fun isDexObfuscationEnabled(): Boolean =
+        real?.isDexObfuscationEnabled ?: true
+
+    override fun setDexObfuscationEnabled(enabled: Boolean) {
+        real?.setDexObfuscationEnabled(enabled)
+    }
+
+    override fun getBlockedScopeRequests(): MutableList<String> =
+        real?.blockedScopeRequests ?: mutableListOf()
+
+    override fun unblockScopeRequest(packageName: String?): Boolean =
+        real?.unblockScopeRequest(packageName) ?: false
+
+    override fun isSafeModeEnabled(): Boolean = real?.isSafeModeEnabled ?: false
+
+    override fun setSafeModeEnabled(enabled: Boolean) {
+        real?.setSafeModeEnabled(enabled)
+    }
+
+    override fun getSafeModeDisabledApps(): MutableList<String> =
+        real?.safeModeDisabledApps ?: mutableListOf()
+
+    override fun clearSafeModeDisabledApp(app: String?): Boolean =
+        real?.clearSafeModeDisabledApp(app) ?: false
+
+    override fun getModuleLoadTiming(packageName: String?): String? =
+        real?.getModuleLoadTiming(packageName)
 }
 
 /**

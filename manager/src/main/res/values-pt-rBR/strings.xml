@@ -45,45 +45,17 @@
     <string name="info_not_injected">Não injetado</string>
     <string name="status_notification">Notificação de status</string>
     <string name="status_notification_summary">Uma notificação permanente mostrando que o Vector está em execução.</string>
-    <string name="home_quarter_title">Atividade recente</string>
-    <plurals name="home_commit_count">
-        <item quantity="one">%1$d commit</item>
-        <item quantity="other">%1$d commits</item>
-    </plurals>
-    <plurals name="home_people_count">
-        <item quantity="one">de %1$d pessoa</item>
-        <item quantity="other">de %1$d pessoas</item>
-    </plurals>
-    <string name="home_since">desde %1$s</string>
-    <string name="home_no_activity">Nenhum commit nos últimos seis meses.</string>
-    <string name="home_loading_activity">Carregando a atividade recente…</string>
-    <string name="home_offline">Mostrando a atividade salva — não foi possível acessar o GitHub.</string>
-    <string name="home_bumps">%1$d atualizações de dependências</string>
     <string name="home_contribute">Participar</string>
     <string name="home_test_canary">Testar canary</string>
     <string name="home_open_issue">Relatar um problema</string>
     <string name="home_discussions">Discussões</string>
     <string name="home_review_prs">Revisar uma alteração</string>
 
-    <string name="home_with_coauthor">%1$s e %2$s</string>
-    <string name="home_with_coauthors">%1$s e mais %2$d</string>
-
-    <string name="home_month_stats">%1$s · %2$s</string>
-    <plurals name="home_people_count_plain">
-        <item quantity="one">%1$d pessoa</item>
-        <item quantity="other">%1$d pessoas</item>
-    </plurals>
-
     <plurals name="home_commits_ahead">
         <item quantity="one">%1$d commit mais novo que o seu</item>
         <item quantity="other">%1$d commits mais novos que o seu</item>
     </plurals>
     <string name="home_your_build">sua versão %1$d</string>
-    <plurals name="home_quiet_days">
-        <item quantity="one">%1$d dia parado</item>
-        <item quantity="other">%1$d dias parado</item>
-    </plurals>
-
     <string name="appearance_title">Aparência</string>
     <string name="appearance_theme">Tema</string>
     <string name="appearance_theme_system">Seguir o sistema</string>
@@ -136,11 +108,6 @@
     <string name="settings_floating_nav">Navegação flutuante</string>
     <string name="settings_floating_nav_summary">Substitui a barra por uma bolinha que você pode arrastar para onde quiser. Mantenha-a pressionada para abrir as seções em leque, ou toque nela para deixá-las abertas.</string>
 
-    <string name="settings_activity">Feed de atividade</string>
-    <plurals name="settings_window_months">
-        <item quantity="one">Último %1$d mês</item>
-        <item quantity="other">Últimos %1$d meses</item>
-    </plurals>
     <string name="settings_open_externally">Abrir links em um navegador</string>
     <string name="settings_open_externally_summary">Desligado: as páginas do GitHub abrem dentro do Vector.</string>
 
@@ -239,10 +206,7 @@
     <string name="canary_build">canary %1$d</string>
     <string name="canary_report_title">Encontrou algo?</string>
     <string name="canary_report_body">Uma canary que se comporta mal é justamente o motivo de usá-la — é o relato que a transforma em correção. Pegue o ZIP Debug se estiver atrás de um bug: ele registra muito mais, e é o que um relato precisa.</string>
-    <string name="home_contributors_by_commits">Mais commits</string>
-    <string name="home_contributors_by_recent">Mais recentes</string>
     <string name="scope_recommended_only">O que o módulo pede</string>
-    <string name="home_resting">Descansando — atividade salva. Puxe para atualizar.</string>
     <string name="report_title">Antes de relatar</string>
     <string name="report_step_canary">Teste primeiro a canary mais recente</string>
     <string name="report_step_canary_body">Pode já estar corrigido, e uma versão de depuração é o que os mantenedores precisam para te ajudar. Fique na master — as versões de pull request são instáveis.</string>
@@ -291,15 +255,7 @@
     <string name="update_rollback">Voltar</string>
     <string name="update_reinstall">Reinstalar</string>
     <string name="update_rollback_warning">Mais antiga que a instalada. Se o banco for anterior, voltar reinicia quais módulos estão ligados e o que eles hookeiam — faça um backup antes.</string>
-    <string name="settings_window_all">Desde o início</string>
     <string name="update_diverged">Mesmo número de versão, build diferente — o que está rodando não veio desta versão</string>
-    <string name="home_filter_clear">Mostrar tudo</string>
-    <string name="home_filter_remove">Parar de mostrar apenas %1$s</string>
-    <string name="home_history_loading">Voltando mais no tempo…</string>
-    <string name="home_history_more">Carregar commits anteriores</string>
-    <string name="home_history_beginning">Onde tudo começou, %1$s</string>
-    <string name="home_scroll_top">Voltar ao topo</string>
-    <string name="home_scroll_down">Próxima tela</string>
     <string name="action_not_in_store">Não está na loja</string>
     <string name="action_not_in_store_summary">Não é possível verificar atualizações deste módulo</string>
     <string name="action_update_to">Atualizar para %1$s</string>
@@ -328,8 +284,6 @@
         <item quantity="one">%1$d módulo não pôde ser atualizado</item>
         <item quantity="other">%1$d módulos não puderam ser atualizados</item>
     </plurals>
-    <string name="home_window_changed">Mostrando atividade salva do novo intervalo — puxe para atualizar</string>
-    <string name="home_history_window_end">Isso é tudo neste intervalo</string>
     <string name="update_same_number">Mesmo número, outra build</string>
     <string name="modules_load_no_apk">Ativado, mas o framework não encontrou o APK para carregar.</string>
     <string name="modules_load_unusable">Ativado, mas o framework não conseguiu carregá-lo. Não está em execução.</string>
@@ -432,4 +386,14 @@
     <string name="action_install_other_user_prompt_app">Escolha o usuário para instalar este app.</string>
     <string name="action_installed_other_user">Instalado para %1$s.</string>
     <string name="action_install_other_user_failed">Não foi possível instalar para %1$s.</string>
-</resources>
+    <string name="advanced_settings">Advanced settings</string>
+    <string name="dex_obfuscation">DEX obfuscation</string>
+    <string name="dex_obfuscation_summary">Randomize framework class names. Takes effect after a reboot or soft reboot.</string>
+    <string name="safe_mode">Crash safe mode</string>
+    <string name="safe_mode_summary">Automatically stop injecting modules into an app after 3 crashes within 60 seconds. Off by default; clear an app below to re-enable it.</string>
+    <string name="blocked_scope_requests">Blocked scope requests</string>
+    <string name="safe_mode_disabled_apps">Safe-mode disabled apps</string>
+    <string name="unblock">Unblock</string>
+    <string name="clear">Clear</string>
+    <string name="module_load_timing_value">Load avg %1$s ms · last %2$s ms · hook install avg %3$s ms (%4$d hooks in last load, %5$d samples)</string>
+    </resources>

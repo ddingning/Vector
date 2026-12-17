@@ -5,7 +5,6 @@ okhttp = "5.5.1"
 ktfmt = "0.29.0"
 coroutines = "1.11.0"
 lifecycle = "2.11.1"
-coil = "3.6.3"
 nav3 = "1.2.2"
 navigationevent = "1.2.0"
 # The material3 1.5.0 this BOM ships needs compileSdk 37.1 or newer (see
@@ -48,11 +47,6 @@ androidx-navigation3-runtime = { group = "androidx.navigation3", name = "navigat
 androidx-navigation3-ui = { group = "androidx.navigation3", name = "navigation3-ui", version.ref = "nav3" }
 androidx-lifecycle-viewmodel-navigation3 = { group = "androidx.lifecycle", name = "lifecycle-viewmodel-navigation3", version.ref = "lifecycle" }
 androidx-navigationevent-compose = { group = "androidx.navigationevent", name = "navigationevent-compose", version.ref = "navigationevent" }
-
-# GitHub avatars on Home. App icons do NOT go through Coil: they come straight
-# from PackageManager as Drawables via a small LRU cache (see AppIconCache).
-coil-compose = { group = "io.coil-kt.coil3", name = "coil-compose", version.ref = "coil" }
-coil-network-okhttp = { group = "io.coil-kt.coil3", name = "coil-network-okhttp", version.ref = "coil" }
 
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version = "1.13.0" }
 

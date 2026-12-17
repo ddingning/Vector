@@ -45,40 +45,16 @@
     <string name="info_not_injected">Chưa tiêm</string>
     <string name="status_notification">Thông báo trạng thái</string>
     <string name="status_notification_summary">Một thông báo thường trực cho biết Vector đang chạy.</string>
-    <string name="home_quarter_title">Hoạt động gần đây</string>
-    <plurals name="home_commit_count">
-        <item quantity="other">%1$d commit</item>
-    </plurals>
-    <plurals name="home_people_count">
-        <item quantity="other">bởi %1$d người</item>
-    </plurals>
-    <string name="home_since">từ %1$s</string>
-    <string name="home_no_activity">Không có commit nào trong sáu tháng qua.</string>
-    <string name="home_loading_activity">Đang tải hoạt động gần đây…</string>
-    <string name="home_offline">Đang hiện hoạt động đã lưu — không kết nối được GitHub.</string>
-    <string name="home_bumps">%1$d bản cập nhật phụ thuộc</string>
     <string name="home_contribute">Tham gia</string>
     <string name="home_test_canary">Thử bản canary</string>
     <string name="home_open_issue">Báo lỗi</string>
     <string name="home_discussions">Thảo luận</string>
     <string name="home_review_prs">Xem lại một thay đổi</string>
 
-    <string name="home_with_coauthor">%1$s và %2$s</string>
-    <string name="home_with_coauthors">%1$s và %2$d người khác</string>
-
-    <string name="home_month_stats">%1$s · %2$s</string>
-    <plurals name="home_people_count_plain">
-        <item quantity="other">%1$d người</item>
-    </plurals>
-
     <plurals name="home_commits_ahead">
         <item quantity="other">%1$d commit mới hơn bản của bạn</item>
     </plurals>
     <string name="home_your_build">bản dựng %1$d của bạn</string>
-    <plurals name="home_quiet_days">
-        <item quantity="other">%1$d ngày yên ắng</item>
-    </plurals>
-
     <string name="appearance_title">Giao diện</string>
     <string name="appearance_theme">Chủ đề</string>
     <string name="appearance_theme_system">Theo hệ thống</string>
@@ -131,10 +107,6 @@
     <string name="settings_floating_nav">Điều hướng nổi</string>
     <string name="settings_floating_nav_summary">Thay thanh điều hướng bằng một quả bóng nhỏ có thể kéo tới bất kỳ đâu. Giữ để xòe các mục ra, hoặc chạm để giữ chúng mở.</string>
 
-    <string name="settings_activity">Dòng hoạt động</string>
-    <plurals name="settings_window_months">
-        <item quantity="other">%1$d tháng gần nhất</item>
-    </plurals>
     <string name="settings_open_externally">Mở liên kết bằng trình duyệt</string>
     <string name="settings_open_externally_summary">Tắt: các trang GitHub mở ngay trong Vector.</string>
 
@@ -229,10 +201,7 @@
     <string name="canary_build">canary %1$d</string>
     <string name="canary_report_title">Phát hiện điều gì chăng?</string>
     <string name="canary_report_body">Một bản canary trục trặc chính là lý do để chạy nó — báo cáo mới là thứ biến nó thành bản sửa lỗi. Hãy lấy tệp ZIP Debug nếu bạn đang truy một lỗi: nó ghi log nhiều hơn hẳn, và đó là thứ một báo cáo cần.</string>
-    <string name="home_contributors_by_commits">Nhiều commit nhất</string>
-    <string name="home_contributors_by_recent">Gần đây nhất</string>
     <string name="scope_recommended_only">Những gì mô-đun yêu cầu</string>
-    <string name="home_resting">Đang nghỉ — hoạt động đã lưu. Kéo xuống để làm mới.</string>
     <string name="report_title">Trước khi báo lỗi</string>
     <string name="report_step_canary">Hãy thử bản canary mới nhất trước</string>
     <string name="report_step_canary_body">Có thể lỗi đã được sửa rồi, và người bảo trì cần bản gỡ lỗi mới giúp được bạn. Hãy dùng bản từ master — bản dựng của pull request không ổn định.</string>
@@ -281,15 +250,7 @@
     <string name="update_rollback">Quay lại</string>
     <string name="update_reinstall">Cài lại</string>
     <string name="update_rollback_warning">Cũ hơn bản đang dùng. Nếu cơ sở dữ liệu cũ hơn, quay lại sẽ đặt lại mô-đun nào đang bật và chúng hook gì — hãy sao lưu trước.</string>
-    <string name="settings_window_all">Từ đầu</string>
     <string name="update_diverged">Cùng số phiên bản nhưng khác bản dựng — thứ đang chạy không dựng từ bản phát hành này</string>
-    <string name="home_filter_clear">Hiện tất cả</string>
-    <string name="home_filter_remove">Ngừng chỉ hiện %1$s</string>
-    <string name="home_history_loading">Đang lần về quá khứ…</string>
-    <string name="home_history_more">Tải các commit cũ hơn</string>
-    <string name="home_history_beginning">Nơi mọi thứ bắt đầu, %1$s</string>
-    <string name="home_scroll_top">Về đầu trang</string>
-    <string name="home_scroll_down">Màn hình tiếp theo</string>
     <string name="action_not_in_store">Không có trong kho</string>
     <string name="action_not_in_store_summary">Không thể kiểm tra bản cập nhật cho mô-đun này</string>
     <string name="action_update_to">Cập nhật lên %1$s</string>
@@ -318,8 +279,6 @@
         <item quantity="one">Không thể cập nhật %1$d mô-đun</item>
         <item quantity="other">Không thể cập nhật %1$d mô-đun</item>
     </plurals>
-    <string name="home_window_changed">Đang hiện hoạt động đã lưu cho khoảng mới — kéo để làm mới</string>
-    <string name="home_history_window_end">Đó là tất cả trong khoảng này</string>
     <string name="update_same_number">Cùng số, bản dựng khác</string>
     <string name="modules_load_no_apk">Đã bật, nhưng framework không tìm thấy APK để nạp.</string>
     <string name="modules_load_unusable">Đã bật, nhưng framework không nạp được. Mô-đun không chạy.</string>
@@ -421,4 +380,14 @@
     <string name="action_install_other_user_prompt_app">Chọn người dùng để cài ứng dụng này.</string>
     <string name="action_installed_other_user">Đã cài cho %1$s.</string>
     <string name="action_install_other_user_failed">Không thể cài cho %1$s.</string>
-</resources>
+    <string name="advanced_settings">Advanced settings</string>
+    <string name="dex_obfuscation">DEX obfuscation</string>
+    <string name="dex_obfuscation_summary">Randomize framework class names. Takes effect after a reboot or soft reboot.</string>
+    <string name="safe_mode">Crash safe mode</string>
+    <string name="safe_mode_summary">Automatically stop injecting modules into an app after 3 crashes within 60 seconds. Off by default; clear an app below to re-enable it.</string>
+    <string name="blocked_scope_requests">Blocked scope requests</string>
+    <string name="safe_mode_disabled_apps">Safe-mode disabled apps</string>
+    <string name="unblock">Unblock</string>
+    <string name="clear">Clear</string>
+    <string name="module_load_timing_value">Load avg %1$s ms · last %2$s ms · hook install avg %3$s ms (%4$d hooks in last load, %5$d samples)</string>
+    </resources>

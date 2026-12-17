@@ -89,49 +89,13 @@
     <string name="force_launcher_icons">Nie pozwalaj aplikacjom ukrywać ikon w launcherze</string>
     <string name="force_launcher_icons_summary">Od Androida 10 aplikacja, która ukrywa własną ikonę launchera, otrzymuje z powrotem jedną ikonę, która otwiera stronę informacji o aplikacji. Wyłącz to, aby pozostała ukryta — launcher może się nie zaktualizować do czasu restartu. Nie dotyczy to aplikacji, które nigdy nie miały ikony launchera, w tym większość modułów.</string>
     <!-- Home: the community feed -->
-    <string name="home_quarter_title">Ostatnia aktywność</string>
     <!-- Example: "7 commits by 4 people" -->
-    <plurals name="home_commit_count">
-        <item quantity="one">%1$d zatwierdzenie</item>
-        <item quantity="few">%1$d zatwierdzenia</item>
-        <item quantity="many">%1$d zatwierdzeń</item>
-        <item quantity="other">%1$d zatwierdzeń</item>
-    </plurals>
-    <plurals name="home_people_count">
-        <item quantity="one">od %1$d osoby</item>
-        <item quantity="few">od %1$d osób</item>
-        <item quantity="many">od %1$d osób</item>
-        <item quantity="other">od %1$d osób</item>
-    </plurals>
-    <string name="home_since">od %1$s</string>
-    <string name="home_filter_clear">Pokaż wszystko</string>
-    <string name="home_filter_remove">Przestań pokazywać tylko %1$s</string>
-    <string name="home_scroll_top">Wróć na górę</string>
-    <string name="home_scroll_down">Następny ekran</string>
-    <string name="home_history_loading">Sięgamy dalej wstecz…</string>
-    <string name="home_history_more">Załaduj wcześniejsze zatwierdzenia</string>
-    <string name="home_history_window_end">To wszystko w tym zakresie</string>
-    <string name="home_history_beginning">Tu się zaczęło, %1$s</string>
-    <string name="home_no_activity">Brak zatwierdzeń w ostatnich sześciu miesiącach.</string>
-    <string name="home_loading_activity">Ładowanie ostatniej aktywności…</string>
-    <string name="home_window_changed">Wyświetlana jest zapisana aktywność dla nowego zakresu — pociągnij, aby odświeżyć</string>
-    <string name="home_offline">Wyświetlana jest zapisana aktywność — nie można nawiązać połączenia z GitHubem.</string>
-    <string name="home_bumps">%1$d aktualizacji zależności</string>
     <string name="home_contribute">Weź udział</string>
     <string name="home_test_canary">Wypróbuj Canary</string>
     <string name="home_open_issue">Zgłoś problem</string>
     <string name="home_discussions">Dyskusje</string>
     <string name="home_review_prs">Przejrzyj zmianę</string>
     <!-- Joins a commit's author with its co-authors, e.g. "Leaf-lsgtky &amp; Qing" -->
-    <string name="home_with_coauthor">%1$s i %2$s</string>
-    <string name="home_with_coauthors">%1$s i %2$d innych</string>
-    <string name="home_month_stats">%1$s · %2$s</string>
-    <plurals name="home_people_count_plain">
-        <item quantity="one">%1$d osoba</item>
-        <item quantity="few">%1$d osoby</item>
-        <item quantity="many">%1$d osób</item>
-        <item quantity="other">%1$d osób</item>
-    </plurals>
     <!-- The rail's "you are here" marker -->
     <plurals name="home_commits_ahead">
         <item quantity="one">%1$d zatwierdzenie nowsze niż twoje</item>
@@ -140,12 +104,6 @@
         <item quantity="other">%1$d zatwierdzeń nowszych niż twoje</item>
     </plurals>
     <string name="home_your_build">Twoja kompilacja %1$d</string>
-    <plurals name="home_quiet_days">
-        <item quantity="one">%1$d dzień ciszy</item>
-        <item quantity="few">%1$d dni ciszy</item>
-        <item quantity="many">%1$d dni ciszy</item>
-        <item quantity="other">%1$d dni ciszy</item>
-    </plurals>
     <!-- Home appearance sheet. Settings live beside what they change, not in one heap. -->
     <string name="appearance_title">Wygląd</string>
     <string name="appearance_theme">Motyw</string>
@@ -226,13 +184,6 @@
     <string name="settings_floating_nav">Pływająca nawigacja</string>
     <string name="settings_floating_nav_summary">Zastępuje pasek małą kulką, którą można przeciągnąć w dowolne miejsce. Przytrzymaj ją, aby rozłożyć panele, lub naciśnij, aby pozostały otwarte.</string>
     <!-- Settings: activity feed -->
-    <string name="settings_activity">Strumień aktywności</string>
-    <plurals name="settings_window_months">
-        <item quantity="one">Ostatni %1$d miesiąc</item>
-        <item quantity="few">Ostatnie %1$d miesiące</item>
-        <item quantity="many">Ostatnie %1$d miesięcy</item>
-        <item quantity="other">Ostatnie %1$d miesięcy</item>
-    </plurals>
     <string name="settings_open_externally">Otwieraj linki w przeglądarce</string>
     <string name="settings_open_externally_summary">Wyłączone: strony GitHuba otwierają się wewnątrz Vectora.</string>
     <!-- Scope editor -->
@@ -405,10 +356,7 @@
     <string name="canary_build">Canary %1$d</string>
     <string name="canary_report_title">Znalazłeś coś?</string>
     <string name="canary_report_body">Canary, która zawodzi, to właśnie powód, by ją uruchamiać — dopiero zgłoszenie zmienia to w poprawkę. Jeśli tropisz błąd, weź archiwum Debug: zapisuje znacznie więcej, a tego właśnie wymaga zgłoszenie.</string>
-    <string name="home_contributors_by_commits">Najwięcej zatwierdzeń</string>
-    <string name="home_contributors_by_recent">Najnowsi</string>
     <string name="scope_recommended_only">To, czego wymaga moduł</string>
-    <string name="home_resting">Przerwa — aktywność zapisana. Pociągnij, aby odświeżyć.</string>
     <string name="report_title">Zanim zgłosisz</string>
     <string name="report_step_canary">Najpierw wypróbuj najnowsze Canary</string>
     <string name="report_step_canary_body">Może to być już naprawione, a kompilacja debug jest tym, czego potrzebują opiekunowie, aby ci pomóc. Pozostań na głównej gałęzi — kompilacje żądań zmian są niestabilne.</string>
@@ -457,7 +405,6 @@
     <string name="update_rollback">Cofnij</string>
     <string name="update_reinstall">Zainstaluj ponownie</string>
     <string name="update_rollback_warning">Starsza niż ta, którą posiadasz. Jeśli korzysta ze starszej bazy danych, wycofanie zresetuje, które moduły są włączone i do czego się odwołują — najpierw wykonaj kopię swoich modułów.</string>
-    <string name="settings_window_all">Od początku</string>
     <string name="update_diverged">Ten sam numer wersji, inna kompilacja — to, co jest uruchomione, nie zostało skompilowane z tej wersji</string>
     <string name="scope_framework_restart_title">Framework jeszcze tego nie uwzględnił</string>
     <string name="scope_framework_restart_body">Framework systemu jest ładowany jednorazowo, podczas uruchamiania Androida. Zmiana ta pojawi się dopiero po restarcie frameworka — wszystkie działające aplikacje zostają zamknięte, a sam telefon pozostaje włączony.</string>
@@ -494,4 +441,14 @@
     <string name="action_install_other_user_prompt_app">Wybierz użytkownika, dla którego zainstalować tę aplikację.</string>
     <string name="action_installed_other_user">Zainstalowano dla %1$s.</string>
     <string name="action_install_other_user_failed">Nie udało się zainstalować dla %1$s.</string>
-</resources>
+    <string name="advanced_settings">Advanced settings</string>
+    <string name="dex_obfuscation">DEX obfuscation</string>
+    <string name="dex_obfuscation_summary">Randomize framework class names. Takes effect after a reboot or soft reboot.</string>
+    <string name="safe_mode">Crash safe mode</string>
+    <string name="safe_mode_summary">Automatically stop injecting modules into an app after 3 crashes within 60 seconds. Off by default; clear an app below to re-enable it.</string>
+    <string name="blocked_scope_requests">Blocked scope requests</string>
+    <string name="safe_mode_disabled_apps">Safe-mode disabled apps</string>
+    <string name="unblock">Unblock</string>
+    <string name="clear">Clear</string>
+    <string name="module_load_timing_value">Load avg %1$s ms · last %2$s ms · hook install avg %3$s ms (%4$d hooks in last load, %5$d samples)</string>
+    </resources>

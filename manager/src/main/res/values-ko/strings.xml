@@ -45,40 +45,16 @@
     <string name="info_not_injected">주입되지 않음</string>
     <string name="status_notification">상태 알림</string>
     <string name="status_notification_summary">Vector가 실행 중임을 알리는 상시 알림입니다.</string>
-    <string name="home_quarter_title">최근 활동</string>
-    <plurals name="home_commit_count">
-        <item quantity="other">커밋 %1$d개</item>
-    </plurals>
-    <plurals name="home_people_count">
-        <item quantity="other">%1$d명이 참여</item>
-    </plurals>
-    <string name="home_since">%1$s 이후</string>
-    <string name="home_no_activity">최근 6개월 동안 커밋이 없습니다.</string>
-    <string name="home_loading_activity">최근 활동을 불러오는 중…</string>
-    <string name="home_offline">저장된 활동을 표시합니다 — GitHub에 연결하지 못했습니다.</string>
-    <string name="home_bumps">의존성 업데이트 %1$d건</string>
     <string name="home_contribute">함께하기</string>
     <string name="home_test_canary">canary 체험</string>
     <string name="home_open_issue">문제 신고</string>
     <string name="home_discussions">토론</string>
     <string name="home_review_prs">변경 사항 검토</string>
 
-    <string name="home_with_coauthor">%1$s 및 %2$s</string>
-    <string name="home_with_coauthors">%1$s 외 %2$d명</string>
-
-    <string name="home_month_stats">%1$s · %2$s</string>
-    <plurals name="home_people_count_plain">
-        <item quantity="other">%1$d명</item>
-    </plurals>
-
     <plurals name="home_commits_ahead">
         <item quantity="other">내 빌드보다 %1$d개 최신</item>
     </plurals>
     <string name="home_your_build">내 빌드 %1$d</string>
-    <plurals name="home_quiet_days">
-        <item quantity="other">%1$d일간 잠잠</item>
-    </plurals>
-
     <string name="appearance_title">모양</string>
     <string name="appearance_theme">테마</string>
     <string name="appearance_theme_system">시스템 설정 따르기</string>
@@ -131,10 +107,6 @@
     <string name="settings_floating_nav">플로팅 탐색</string>
     <string name="settings_floating_nav_summary">막대 대신 어디로든 끌 수 있는 작은 공을 띄웁니다. 길게 누르면 패널이 부채꼴로 펼쳐지고, 탭하면 펼친 채로 유지됩니다.</string>
 
-    <string name="settings_activity">활동 피드</string>
-    <plurals name="settings_window_months">
-        <item quantity="other">최근 %1$d개월</item>
-    </plurals>
     <string name="settings_open_externally">링크를 브라우저에서 열기</string>
     <string name="settings_open_externally_summary">꺼두면 GitHub 페이지가 Vector 안에서 열립니다.</string>
 
@@ -229,10 +201,7 @@
     <string name="canary_build">canary %1$d</string>
     <string name="canary_report_title">무언가 발견하셨나요?</string>
     <string name="canary_report_body">canary가 말썽을 부리는 것이야말로 그것을 쓰는 이유입니다. 신고가 있어야 수정으로 이어집니다. 버그를 쫓는 중이라면 Debug ZIP을 받으세요. 훨씬 많은 기록을 남기며, 신고에 필요한 것이 바로 그것입니다.</string>
-    <string name="home_contributors_by_commits">커밋 많은 순</string>
-    <string name="home_contributors_by_recent">최근 순</string>
     <string name="scope_recommended_only">모듈이 요청한 것</string>
-    <string name="home_resting">쉬는 중 — 저장된 활동입니다. 당겨서 새로 고치세요.</string>
     <string name="report_title">신고하기 전에</string>
     <string name="report_step_canary">먼저 최신 canary를 사용해 보세요</string>
     <string name="report_step_canary_body">이미 고쳐졌을 수 있고, 관리자가 도우려면 디버그 빌드가 필요합니다. master 쪽을 쓰세요 — 풀 리퀘스트 빌드는 불안정합니다.</string>
@@ -281,15 +250,7 @@
     <string name="update_rollback">되돌리기</string>
     <string name="update_reinstall">다시 설치</string>
     <string name="update_rollback_warning">설치된 것보다 이전입니다. 데이터베이스가 더 낮으면 되돌릴 때 켜진 모듈과 적용 범위가 초기화됩니다. 먼저 백업하세요.</string>
-    <string name="settings_window_all">처음부터</string>
     <string name="update_diverged">버전 번호는 같지만 다른 빌드입니다. 실행 중인 것은 이 릴리스에서 만들어지지 않았습니다</string>
-    <string name="home_filter_clear">전체 보기</string>
-    <string name="home_filter_remove">%1$s만 보기 해제</string>
-    <string name="home_history_loading">더 이전으로 거슬러 가는 중…</string>
-    <string name="home_history_more">이전 커밋 불러오기</string>
-    <string name="home_history_beginning">모든 것이 시작된 날, %1$s</string>
-    <string name="home_scroll_top">맨 위로</string>
-    <string name="home_scroll_down">다음 화면</string>
     <string name="action_not_in_store">스토어에 없음</string>
     <string name="action_not_in_store_summary">이 모듈의 업데이트는 확인할 수 없습니다</string>
     <string name="action_update_to">%1$s(으)로 업데이트</string>
@@ -318,8 +279,6 @@
         <item quantity="one">모듈 %1$d개를 업데이트하지 못했습니다</item>
         <item quantity="other">모듈 %1$d개를 업데이트하지 못했습니다</item>
     </plurals>
-    <string name="home_window_changed">새 기간의 저장된 활동을 표시 중 — 당겨서 새로고침</string>
-    <string name="home_history_window_end">이 기간은 여기까지입니다</string>
     <string name="update_same_number">같은 번호, 다른 빌드</string>
     <string name="modules_load_no_apk">사용 중이지만 프레임워크가 불러올 APK를 찾지 못했습니다.</string>
     <string name="modules_load_unusable">사용 중이지만 프레임워크가 불러오지 못했습니다. 실행되지 않습니다.</string>
@@ -421,4 +380,14 @@
     <string name="action_install_other_user_prompt_app">이 앱을 설치할 사용자를 선택하세요.</string>
     <string name="action_installed_other_user">%1$s에 설치했습니다.</string>
     <string name="action_install_other_user_failed">%1$s에 설치하지 못했습니다.</string>
-</resources>
+    <string name="advanced_settings">Advanced settings</string>
+    <string name="dex_obfuscation">DEX obfuscation</string>
+    <string name="dex_obfuscation_summary">Randomize framework class names. Takes effect after a reboot or soft reboot.</string>
+    <string name="safe_mode">Crash safe mode</string>
+    <string name="safe_mode_summary">Automatically stop injecting modules into an app after 3 crashes within 60 seconds. Off by default; clear an app below to re-enable it.</string>
+    <string name="blocked_scope_requests">Blocked scope requests</string>
+    <string name="safe_mode_disabled_apps">Safe-mode disabled apps</string>
+    <string name="unblock">Unblock</string>
+    <string name="clear">Clear</string>
+    <string name="module_load_timing_value">Load avg %1$s ms · last %2$s ms · hook install avg %3$s ms (%4$d hooks in last load, %5$d samples)</string>
+    </resources>

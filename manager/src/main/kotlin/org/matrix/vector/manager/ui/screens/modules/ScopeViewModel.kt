@@ -200,6 +200,7 @@ class ScopeViewModel(
 
     init {
         findCompanion()
+        refreshLoadTiming()
         // Written back as they change rather than on the way out: this screen is left by a back
         // gesture, by the process being killed, and by the host application deciding it is done —
         // and only the first of those runs any teardown of ours.
@@ -226,6 +227,16 @@ class ScopeViewModel(
 
     private val _message = MutableStateFlow<ScopeMessage?>(null)
     val message: StateFlow<ScopeMessage?> = _message.asStateFlow()
+
+    private val _moduleLoadTiming = MutableStateFlow<String?>(null)
+    val moduleLoadTiming: StateFlow<String?> = _moduleLoadTiming.asStateFlow()
+
+    /** Queried when the module page is opened/resumed, never on a timer. */
+    fun refreshLoadTiming() {
+        viewModelScope.launch {
+            _moduleLoadTiming.value = daemonClient.getModuleLoadTiming(modulePackageName).getOrNull()
+        }
+    }
 
     /** Added and removed relative to what the daemon holds, so the UI can say what Apply will do. */
     val pendingChanges: StateFlow<PendingChanges> =

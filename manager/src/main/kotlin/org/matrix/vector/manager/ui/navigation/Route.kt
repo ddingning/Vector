@@ -1,7 +1,6 @@
 package org.matrix.vector.manager.ui.navigation
 
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ReceiptLong
 import androidx.compose.material.icons.rounded.CloudDownload
 import androidx.compose.material.icons.rounded.Extension
 import androidx.compose.material.icons.rounded.Home
@@ -101,11 +100,5 @@ val TOP_LEVEL_DESTINATIONS: List<TopLevelDestination> =
             TopLevelRoute.Store,
             UiR.string.nav_store,
             Icons.Rounded.CloudDownload,
-        ),
-        TopLevelDestination(
-            "logs",
-            TopLevelRoute.Logs,
-            R.string.nav_logs,
-            Icons.AutoMirrored.Rounded.ReceiptLong,
         ),
     )

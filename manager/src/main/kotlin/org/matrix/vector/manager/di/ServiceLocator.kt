@@ -12,10 +12,6 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.SharingStarted
 import android.annotation.SuppressLint
 import android.content.Context
-import coil3.ImageLoader
-import coil3.PlatformContext
-import coil3.SingletonImageLoader
-import coil3.network.okhttp.OkHttpNetworkFetcherFactory
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -215,13 +211,7 @@ object ServiceLocator {
 
     val backup: BackupRepository by lazy { BackupRepository(context, daemon) }
 
-    val github: GitHubRepository by lazy {
-        GitHubRepository(
-            client = http,
-            cacheDir = context.cacheDir,
-            windowMonthsProvider = { settings.activityWindowMonths.value },
-        )
-    }
+    val github: GitHubRepository by lazy { GitHubRepository(client = http) }
 
     /** Called from the activity. Safe to call repeatedly; later calls are ignored. */
     fun attach(context: Context) {
@@ -230,20 +220,6 @@ object ServiceLocator {
         // Before anything else that could fail. Nothing below is load-bearing for it, and a crash
         // during startup is exactly the one that is hardest to catch on a cable.
         CrashRecorder.install(appContext!!)
-
-        // Coil is configured by hand rather than through its manifest hooks, for the same reason
-        // OkHttp is: parasitically this app's manifest is never installed, so nothing that
-        // self-registers there ever runs. Here rather than in the activity because every entry
-        // point comes through `attach` — including the debug demo host, which never opens
-        // MainActivity and so had no image loader at all while this lived there.
-        //
-        // The factory is not called until the first image, so this costs nothing at startup and
-        // does not build the OkHttp client before something asks for it.
-        SingletonImageLoader.setSafe { platformContext: PlatformContext ->
-            ImageLoader.Builder(platformContext)
-                .components { add(OkHttpNetworkFetcherFactory(callFactory = { http })) }
-                .build()
-        }
 
         observePackageChanges()
     }
@@ -291,10 +267,6 @@ object ServiceLocator {
     fun prefetch() {
         appScope.launch { runCatching { apps.getInstalledApps() } }
         appScope.launch { runCatching { store.refresh(false) } }
-        // From disk only. Opening the manager is not by itself a reason to talk to GitHub, and
-        // asking for a revalidation here would override Home's own gate — the one that decides how
-        // rarely a launch is allowed to go and check.
-        appScope.launch { runCatching { github.load(GitHubRepository.Freshness.Cached) } }
     }
 
     /** Called from `Constants.setBinder`, possibly before [attach]. */

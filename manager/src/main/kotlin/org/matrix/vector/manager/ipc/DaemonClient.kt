@@ -386,6 +386,40 @@ class DaemonClient(private val serviceState: StateFlow<IManagerService?>) {
      * over minutes, and a coroutine suspended across a reboot-inducing operation is a coroutine
      * that never resumes. The caller keeps the receiver alive for as long as it wants the output.
      */
+    suspend fun isDexObfuscationEnabled(): Result<Boolean> = runIpc {
+        it.isDexObfuscationEnabled
+    }
+
+    suspend fun setDexObfuscationEnabled(enabled: Boolean): Result<Unit> = runIpc {
+        it.setDexObfuscationEnabled(enabled)
+    }
+
+    suspend fun getBlockedScopeRequests(): Result<List<String>> = runIpc {
+        it.blockedScopeRequests.orEmpty()
+    }
+
+    suspend fun unblockScopeRequest(packageName: String): Result<Boolean> = runIpc {
+        it.unblockScopeRequest(packageName)
+    }
+
+    suspend fun isSafeModeEnabled(): Result<Boolean> = runIpc { it.isSafeModeEnabled }
+
+    suspend fun setSafeModeEnabled(enabled: Boolean): Result<Unit> = runIpc {
+        it.setSafeModeEnabled(enabled)
+    }
+
+    suspend fun getSafeModeDisabledApps(): Result<List<String>> = runIpc {
+        it.safeModeDisabledApps.orEmpty()
+    }
+
+    suspend fun clearSafeModeDisabledApp(app: String): Result<Boolean> = runIpc {
+        it.clearSafeModeDisabledApp(app)
+    }
+
+    suspend fun getModuleLoadTiming(packageName: String): Result<String?> = runIpc {
+        it.getModuleLoadTiming(packageName)
+    }
+
     suspend fun installFrameworkZip(
         zipPath: String,
         receiver: IFrameworkInstallReceiver,

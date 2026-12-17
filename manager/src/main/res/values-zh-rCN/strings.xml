@@ -45,40 +45,16 @@
     <string name="info_not_injected">未注入</string>
     <string name="status_notification">状态通知</string>
     <string name="status_notification_summary">一条常驻通知，用于显示 Vector 正在运行。</string>
-    <string name="home_quarter_title">近期动态</string>
-    <plurals name="home_commit_count">
-        <item quantity="other">%1$d 次提交</item>
-    </plurals>
-    <plurals name="home_people_count">
-        <item quantity="other">来自 %1$d 位贡献者</item>
-    </plurals>
-    <string name="home_since">自 %1$s 起</string>
-    <string name="home_no_activity">最近六个月没有提交。</string>
-    <string name="home_loading_activity">正在加载近期动态…</string>
-    <string name="home_offline">正在显示已保存的动态——无法连接 GitHub。</string>
-    <string name="home_bumps">%1$d 次依赖更新</string>
     <string name="home_contribute">参与进来</string>
     <string name="home_test_canary">试用 Canary</string>
     <string name="home_open_issue">反馈问题</string>
     <string name="home_discussions">讨论区</string>
     <string name="home_review_prs">审阅代码</string>
 
-    <string name="home_with_coauthor">%1$s 与 %2$s</string>
-    <string name="home_with_coauthors">%1$s 等 %2$d 人</string>
-
-    <string name="home_month_stats">%1$s · %2$s</string>
-    <plurals name="home_people_count_plain">
-        <item quantity="other">%1$d 人</item>
-    </plurals>
-
     <plurals name="home_commits_ahead">
         <item quantity="other">有 %1$d 次提交比你的版本更新</item>
     </plurals>
     <string name="home_your_build">你的版本 %1$d</string>
-    <plurals name="home_quiet_days">
-        <item quantity="other">静默 %1$d 天</item>
-    </plurals>
-
     <string name="appearance_title">外观</string>
     <string name="appearance_theme">主题</string>
     <string name="appearance_theme_system">跟随系统</string>
@@ -131,10 +107,6 @@
     <string name="settings_floating_nav">悬浮导航</string>
     <string name="settings_floating_nav_summary">用一颗可以拖到任意位置的小球代替导航栏。按住小球会将面板扇形展开，轻点则让它们保持展开。</string>
 
-    <string name="settings_activity">动态</string>
-    <plurals name="settings_window_months">
-        <item quantity="other">最近 %1$d 个月</item>
-    </plurals>
     <string name="settings_open_externally">用浏览器打开链接</string>
     <string name="settings_open_externally_summary">关闭时：GitHub 页面在 Vector 内打开。</string>
 
@@ -229,10 +201,7 @@
     <string name="canary_build">canary %1$d</string>
     <string name="canary_report_title">发现问题了吗？</string>
     <string name="canary_report_body">Canary 出问题正是运行它的意义所在——是反馈让它变成修复。如果你正在追查缺陷，请选择 Debug 压缩包：它记录的信息多得多，也正是反馈所需要的。</string>
-    <string name="home_contributors_by_commits">提交最多</string>
-    <string name="home_contributors_by_recent">最近提交</string>
     <string name="scope_recommended_only">模块请求的应用</string>
-    <string name="home_resting">暂歇中——显示已保存的动态。下拉可刷新。</string>
     <string name="report_title">反馈之前</string>
     <string name="report_step_canary">先试试最新的 Canary 版本</string>
     <string name="report_step_canary_body">问题可能已经修复，而且维护者需要 Debug 版本才能帮你排查。请使用 master 分支的构建——来自 Pull Request 的构建并不稳定。</string>
@@ -282,15 +251,7 @@
     <string name="update_rollback">回退</string>
     <string name="update_reinstall">重新安装</string>
     <string name="update_rollback_warning">比当前版本更旧。若其数据库版本较低，回退会重置模块的启用状态与作用域——请先备份模块。</string>
-    <string name="settings_window_all">从项目之初</string>
     <string name="update_diverged">版本号相同，但并非同一构建——当前运行的并非由此发行版编译</string>
-    <string name="home_filter_clear">显示全部</string>
-    <string name="home_filter_remove">不再仅显示 %1$s</string>
-    <string name="home_history_loading">正在追溯更早的记录…</string>
-    <string name="home_history_more">加载更早的提交</string>
-    <string name="home_history_beginning">一切始于 %1$s</string>
-    <string name="home_scroll_top">回到顶部</string>
-    <string name="home_scroll_down">下一屏</string>
     <string name="action_not_in_store">不在仓库中</string>
     <string name="action_not_in_store_summary">无法检查此模块的更新</string>
     <string name="action_update_to">更新到 %1$s</string>
@@ -319,8 +280,6 @@
         <item quantity="one">%1$d 个模块更新失败</item>
         <item quantity="other">%1$d 个模块更新失败</item>
     </plurals>
-    <string name="home_window_changed">显示新时间范围的缓存动态 — 下拉刷新</string>
-    <string name="home_history_window_end">这就是此时间范围内的全部</string>
     <string name="update_same_number">编号相同，构建不同</string>
     <string name="modules_load_no_apk">已启用，但框架找不到可加载的 APK。</string>
     <string name="modules_load_unusable">已启用，但框架无法加载，未在运行。</string>
@@ -422,4 +381,14 @@
     <string name="action_install_other_user_prompt_app">选择要为其安装此应用的用户。</string>
     <string name="action_installed_other_user">已为 %1$s 安装。</string>
     <string name="action_install_other_user_failed">无法为 %1$s 安装。</string>
-</resources>
+    <string name="advanced_settings">Advanced settings</string>
+    <string name="dex_obfuscation">DEX obfuscation</string>
+    <string name="dex_obfuscation_summary">Randomize framework class names. Takes effect after a reboot or soft reboot.</string>
+    <string name="safe_mode">Crash safe mode</string>
+    <string name="safe_mode_summary">Automatically stop injecting modules into an app after 3 crashes within 60 seconds. Off by default; clear an app below to re-enable it.</string>
+    <string name="blocked_scope_requests">Blocked scope requests</string>
+    <string name="safe_mode_disabled_apps">Safe-mode disabled apps</string>
+    <string name="unblock">Unblock</string>
+    <string name="clear">Clear</string>
+    <string name="module_load_timing_value">Load avg %1$s ms · last %2$s ms · hook install avg %3$s ms (%4$d hooks in last load, %5$d samples)</string>
+    </resources>

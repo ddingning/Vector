@@ -53,7 +53,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.matrix.vector.manager.R
 import org.matrix.vector.manager.data.github.GitHubRepository
-import org.matrix.vector.manager.data.github.TimelineCommit
 import org.matrix.vector.manager.data.repository.CanaryItem
 import org.matrix.vector.manager.data.repository.CanaryOverview
 import org.matrix.vector.manager.data.repository.CanarySpan
@@ -327,22 +326,6 @@ private fun BuildCard(span: CanarySpan, onInstall: (Long) -> Unit, onOpenUrl: (S
                 style = MaterialTheme.typography.labelMedium,
                 color = colors.onSurfaceVariant,
             )
-            // Who wrote it, in place of a count of how many commits went by. The same credit line
-            // the rail uses, and the same recognition: a contributor's name in the accent colour,
-            // on the screen the project uses to ask for testers.
-            span.head?.let { head ->
-                Text(
-                    text = "  ·  ",
-                    style = MaterialTheme.typography.labelMedium,
-                    color = colors.outlineVariant,
-                )
-                Text(
-                    text = credit(head),
-                    style = MaterialTheme.typography.labelMedium,
-                    fontWeight = if (head.isCommunity) FontWeight.SemiBold else FontWeight.Normal,
-                    color = if (head.isCommunity) colors.primary else colors.onSurfaceVariant,
-                )
-            }
         }
 
         span.subject?.let { subject ->
@@ -361,7 +344,7 @@ private fun BuildCard(span: CanarySpan, onInstall: (Long) -> Unit, onOpenUrl: (S
                     modifier = Modifier.weight(1f),
                 )
                 Spacer(Modifier.width(10.dp))
-                PullRequestSlot(number = span.head?.pullRequest, onOpenUrl = onOpenUrl)
+                PullRequestSlot(number = null, onOpenUrl = onOpenUrl)
             }
         }
     }
@@ -370,30 +353,6 @@ private fun BuildCard(span: CanarySpan, onInstall: (Long) -> Unit, onOpenUrl: (S
         color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f),
     )
 }
-
-/**
- * Everyone credited on the commit, written the way the rail writes it.
- *
- * The same three shapes and the same two strings as `CommitRow`, so a name reads identically
- * wherever the reader meets it.
- */
-@Composable
-private fun credit(commit: TimelineCommit): String =
-    when (commit.coAuthors.size) {
-        0 -> commit.authorLogin
-        1 ->
-            stringResource(
-                R.string.home_with_coauthor,
-                commit.authorLogin,
-                commit.coAuthors.first().login,
-            )
-        else ->
-            stringResource(
-                R.string.home_with_coauthors,
-                commit.authorLogin,
-                commit.coAuthors.size,
-            )
-    }
 
 /**
  * The bottom-right corner of a card, where the build's pull request lives.

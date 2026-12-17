@@ -45,40 +45,16 @@
     <string name="info_not_injected">未注入</string>
     <string name="status_notification">狀態通知</string>
     <string name="status_notification_summary">一則常駐通知，用於顯示 Vector 正在執行。</string>
-    <string name="home_quarter_title">近期動態</string>
-    <plurals name="home_commit_count">
-        <item quantity="other">%1$d 次提交</item>
-    </plurals>
-    <plurals name="home_people_count">
-        <item quantity="other">來自 %1$d 位貢獻者</item>
-    </plurals>
-    <string name="home_since">自 %1$s 起</string>
-    <string name="home_no_activity">最近六個月沒有提交。</string>
-    <string name="home_loading_activity">正在載入近期動態…</string>
-    <string name="home_offline">正在顯示已儲存的動態——無法連線 GitHub。</string>
-    <string name="home_bumps">%1$d 次相依套件更新</string>
     <string name="home_contribute">一起參與</string>
     <string name="home_test_canary">試用 Canary</string>
     <string name="home_open_issue">回報問題</string>
     <string name="home_discussions">討論區</string>
     <string name="home_review_prs">審閱變更</string>
 
-    <string name="home_with_coauthor">%1$s 與 %2$s</string>
-    <string name="home_with_coauthors">%1$s 等 %2$d 人</string>
-
-    <string name="home_month_stats">%1$s · %2$s</string>
-    <plurals name="home_people_count_plain">
-        <item quantity="other">%1$d 人</item>
-    </plurals>
-
     <plurals name="home_commits_ahead">
         <item quantity="other">有 %1$d 次提交比你的版本更新</item>
     </plurals>
     <string name="home_your_build">你的版本 %1$d</string>
-    <plurals name="home_quiet_days">
-        <item quantity="other">靜默 %1$d 天</item>
-    </plurals>
-
     <string name="appearance_title">外觀</string>
     <string name="appearance_theme">主題</string>
     <string name="appearance_theme_system">跟隨系統</string>
@@ -131,10 +107,6 @@
     <string name="settings_floating_nav">懸浮導覽</string>
     <string name="settings_floating_nav_summary">用一顆可以拖到任意位置的小球取代導覽列。按住小球會將面板呈扇形展開，輕觸則讓它們保持展開。</string>
 
-    <string name="settings_activity">動態</string>
-    <plurals name="settings_window_months">
-        <item quantity="other">最近 %1$d 個月</item>
-    </plurals>
     <string name="settings_open_externally">以瀏覽器開啟連結</string>
     <string name="settings_open_externally_summary">關閉時：GitHub 頁面在 Vector 內開啟。</string>
 
@@ -229,10 +201,7 @@
     <string name="canary_build">canary %1$d</string>
     <string name="canary_report_title">發現問題了嗎？</string>
     <string name="canary_report_body">Canary 出問題正是執行它的意義所在——是回報讓它變成修正。如果你正在追查缺陷，請選擇 Debug 壓縮檔：它記錄的資訊多得多，也正是回報所需要的。</string>
-    <string name="home_contributors_by_commits">提交最多</string>
-    <string name="home_contributors_by_recent">最近提交</string>
     <string name="scope_recommended_only">模組要求的應用程式</string>
-    <string name="home_resting">暫歇中——顯示已儲存的動態。下拉即可重新整理。</string>
     <string name="report_title">回報之前</string>
     <string name="report_step_canary">先試試最新的 Canary 版本</string>
     <string name="report_step_canary_body">問題可能已經修正，而且維護者需要 Debug 版本才能協助你。請使用 master 分支的建置——來自 Pull Request 的建置並不穩定。</string>
@@ -282,15 +251,7 @@
     <string name="update_rollback">回退</string>
     <string name="update_reinstall">重新安裝</string>
     <string name="update_rollback_warning">比目前版本更舊。若其資料庫版本較低，回退會重設模組的啟用狀態與作用範圍——請先備份模組。</string>
-    <string name="settings_window_all">從專案之初</string>
     <string name="update_diverged">版本號相同，但並非同一組建——目前執行的並非由此發行版編譯</string>
-    <string name="home_filter_clear">顯示全部</string>
-    <string name="home_filter_remove">不再僅顯示 %1$s</string>
-    <string name="home_history_loading">正在追溯更早的紀錄…</string>
-    <string name="home_history_more">載入更早的提交</string>
-    <string name="home_history_beginning">一切始於 %1$s</string>
-    <string name="home_scroll_top">回到頂部</string>
-    <string name="home_scroll_down">下一畫面</string>
     <string name="action_not_in_store">不在倉庫中</string>
     <string name="action_not_in_store_summary">無法檢查此模組的更新</string>
     <string name="action_update_to">更新到 %1$s</string>
@@ -319,8 +280,6 @@
         <item quantity="one">%1$d 個模組更新失敗</item>
         <item quantity="other">%1$d 個模組更新失敗</item>
     </plurals>
-    <string name="home_window_changed">顯示新時間範圍的快取動態 — 下拉重新整理</string>
-    <string name="home_history_window_end">這就是此時間範圍內的全部</string>
     <string name="update_same_number">編號相同，建置不同</string>
     <string name="modules_load_no_apk">已啟用，但框架找不到可載入的 APK。</string>
     <string name="modules_load_unusable">已啟用，但框架無法載入，未在執行。</string>
@@ -422,4 +381,14 @@
     <string name="action_install_other_user_prompt_app">選擇要為其安裝此應用程式的使用者。</string>
     <string name="action_installed_other_user">已為 %1$s 安裝。</string>
     <string name="action_install_other_user_failed">無法為 %1$s 安裝。</string>
-</resources>
+    <string name="advanced_settings">Advanced settings</string>
+    <string name="dex_obfuscation">DEX obfuscation</string>
+    <string name="dex_obfuscation_summary">Randomize framework class names. Takes effect after a reboot or soft reboot.</string>
+    <string name="safe_mode">Crash safe mode</string>
+    <string name="safe_mode_summary">Automatically stop injecting modules into an app after 3 crashes within 60 seconds. Off by default; clear an app below to re-enable it.</string>
+    <string name="blocked_scope_requests">Blocked scope requests</string>
+    <string name="safe_mode_disabled_apps">Safe-mode disabled apps</string>
+    <string name="unblock">Unblock</string>
+    <string name="clear">Clear</string>
+    <string name="module_load_timing_value">Load avg %1$s ms · last %2$s ms · hook install avg %3$s ms (%4$d hooks in last load, %5$d samples)</string>
+    </resources>
