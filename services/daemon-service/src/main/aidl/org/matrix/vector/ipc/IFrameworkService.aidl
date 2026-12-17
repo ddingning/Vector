@@ -73,4 +73,10 @@ interface IFrameworkService {
      * every later hot reload answers UNSUPPORTED with "no hot reload entry point".</p>
      */
     void attachProcessChannel(IProcessChannel channel);
+
+    /** Reports a module's measured load/hook-install cost to the daemon. */
+    void reportModuleTiming(String packageName, long loadNanos, long hookNanos, int hookCount);
+
+    /** Reports an uncaught exception so the daemon can apply automatic crash safe mode. */
+    oneway void reportCrash();
 }

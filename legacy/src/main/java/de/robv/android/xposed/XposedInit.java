@@ -18,6 +18,7 @@ import android.os.IBinder;
 import android.os.Process;
 import android.util.ArrayMap;
 
+import org.matrix.vector.impl.core.ModuleLoadTiming;
 import org.matrix.vector.impl.core.VectorDeopter;
 import org.matrix.vector.impl.core.VectorModuleManager;
 import org.matrix.vector.impl.core.VectorServiceClient;
@@ -288,6 +289,17 @@ public final class XposedInit {
      * in <code>assets/xposed_init</code>.
      */
     private static boolean loadModule(String name, String apk, ModuleCode file) {
+        long started = ModuleLoadTiming.begin(name);
+        boolean ok = false;
+        try {
+            ok = loadModuleInternal(name, apk, file);
+            return ok;
+        } finally {
+            ModuleLoadTiming.end(name, started, ok);
+        }
+    }
+
+    private static boolean loadModuleInternal(String name, String apk, ModuleCode file) {
         Log.v(TAG, "Loading legacy module " + name + " from " + apk);
 
         var sb = new StringBuilder();

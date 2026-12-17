@@ -1,6 +1,7 @@
 package org.matrix.vector.impl.hookers
 
 import io.github.libxposed.api.XposedInterface
+import org.matrix.vector.impl.core.VectorServiceClient
 import org.matrix.vector.util.Utils
 
 /**
@@ -12,6 +13,7 @@ object CrashDumpHooker : XposedInterface.Hooker {
         try {
             val throwable = chain.args.firstOrNull() as? Throwable
             if (throwable != null) {
+                runCatching { VectorServiceClient.reportCrash() }
                 Utils.logE("Crash unexpectedly", throwable)
             }
         } catch (ignored: Throwable) {}

@@ -13,6 +13,7 @@ import java.lang.reflect.Method
 import java.lang.reflect.Modifier
 import org.matrix.vector.util.Utils
 import org.matrix.vector.impl.di.VectorBootstrap
+import org.matrix.vector.impl.core.ModuleLoadTiming
 import org.matrix.vector.nativebridge.HookBridge
 
 /**
@@ -114,6 +115,7 @@ class VectorHookBuilder(
 
     /** Installs [record] natively and records the handle against its owner. */
     private fun register(record: VectorHookRecord, moduleId: String?): HookHandle {
+        val started = System.nanoTime()
         if (
             !HookBridge.hookMethod(
                 true,
@@ -124,6 +126,9 @@ class VectorHookBuilder(
             )
         ) {
             throw HookFailedError("Cannot hook $origin")
+        }
+        if (moduleId != null) {
+            ModuleLoadTiming.recordHook(moduleId, System.nanoTime() - started)
         }
 
         val handle = VectorHookHandle(origin, moduleId, record)

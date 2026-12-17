@@ -6,6 +6,7 @@ import androidx.annotation.RequiresApi
 import io.github.libxposed.api.XposedModule
 import io.github.libxposed.api.XposedModuleInterface.*
 import java.util.concurrent.ConcurrentHashMap
+import org.matrix.vector.impl.core.ModuleLoadTiming
 import org.matrix.vector.util.Log
 
 /** Manages the dispatching of modern lifecycle events to loaded modules. */
@@ -57,6 +58,7 @@ object VectorLifecycleManager {
                         it,
                     )
                 }
+            ModuleLoadTiming.report(module.moduleApplicationInfo.packageName)
         }
     }
 
@@ -111,6 +113,7 @@ object VectorLifecycleManager {
                         it,
                     )
                 }
+            ModuleLoadTiming.report(module.moduleApplicationInfo.packageName)
         }
     }
 

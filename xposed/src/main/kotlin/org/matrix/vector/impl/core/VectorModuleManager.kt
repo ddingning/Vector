@@ -60,7 +60,16 @@ object VectorModuleManager {
     /**
      * Loads a module APK, instantiates its entry classes, and binds them to the Vector framework.
      */
-    fun loadModule(module: LoadedModule, isSystemServer: Boolean, processName: String): Boolean {
+    fun loadModule(module: LoadedModule, isSystemServer: Boolean, processName: String): Boolean =
+        ModuleLoadTiming.measureLoad(module.packageName) {
+            loadModuleInternal(module, isSystemServer, processName)
+        }
+
+    private fun loadModuleInternal(
+        module: LoadedModule,
+        isSystemServer: Boolean,
+        processName: String,
+    ): Boolean {
         val (generation, entries) =
             buildGeneration(module, isSystemServer, processName) ?: return false
 

@@ -46,6 +46,21 @@ object VectorServiceClient : IFrameworkService, IBinder.DeathRecipient {
         }
     }
 
+    override fun reportModuleTiming(
+        packageName: String?,
+        loadNanos: Long,
+        hookNanos: Long,
+        hookCount: Int,
+    ) {
+        runCatching {
+            service?.reportModuleTiming(packageName ?: return, loadNanos, hookNanos, hookCount)
+        }
+    }
+
+    override fun reportCrash() {
+        runCatching { service?.reportCrash() }
+    }
+
     override fun attachProcessChannel(channel: IProcessChannel?) {
         try {
             service?.attachProcessChannel(channel)
