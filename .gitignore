@@ -11,3 +11,9 @@
 build
 /captures
 bin/
+*.jks
+*.keystore
+*.p12
+key.properties
+/zygisk/release/
+/Vector-v*-Release.zip
