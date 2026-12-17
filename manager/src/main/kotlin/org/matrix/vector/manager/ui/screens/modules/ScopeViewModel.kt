@@ -198,9 +198,18 @@ class ScopeViewModel(
     private val _companion = MutableStateFlow<Boolean?>(null)
     val hasCompanion: StateFlow<Boolean?> = _companion.asStateFlow()
 
+    /**
+     * The daemon's hook timings for this module, as text.
+     *
+     * Declared above [init] for the same reason as [_companion]: [refreshLoadTiming] is driven by
+     * the screen's lifecycle, and an assignment to this field would otherwise capture a null
+     * receiver if anything launched it while the constructor was still running.
+     */
+    private val _moduleLoadTiming = MutableStateFlow<String?>(null)
+    val moduleLoadTiming: StateFlow<String?> = _moduleLoadTiming.asStateFlow()
+
     init {
         findCompanion()
-        refreshLoadTiming()
         // Written back as they change rather than on the way out: this screen is left by a back
         // gesture, by the process being killed, and by the host application deciding it is done —
         // and only the first of those runs any teardown of ours.
@@ -227,9 +236,6 @@ class ScopeViewModel(
 
     private val _message = MutableStateFlow<ScopeMessage?>(null)
     val message: StateFlow<ScopeMessage?> = _message.asStateFlow()
-
-    private val _moduleLoadTiming = MutableStateFlow<String?>(null)
-    val moduleLoadTiming: StateFlow<String?> = _moduleLoadTiming.asStateFlow()
 
     /** Queried when the module page is opened/resumed, never on a timer. */
     fun refreshLoadTiming() {
