@@ -25,6 +25,7 @@ import org.matrix.vector.daemon.data.ConfigCache
 import org.matrix.vector.daemon.data.FileSystem
 import org.matrix.vector.daemon.env.CliSocketServer
 import org.matrix.vector.daemon.env.Dex2OatServer
+import org.matrix.vector.daemon.env.NativeLibrary
 import org.matrix.vector.daemon.ipc.BRIDGE_TRANSACTION_CODE
 import org.matrix.vector.daemon.ipc.ManagerService
 import org.matrix.vector.daemon.ipc.SystemServerService
@@ -107,6 +108,10 @@ object VectorDaemon {
     // Setup Main Looper
     Process.setThreadPriority(Process.THREAD_PRIORITY_FOREGROUND)
     @Suppress("DEPRECATION") Looper.prepareMainLooper()
+
+    // Load libdaemon.so before Dex2OatServer / ObfuscationManager call any JNI methods. This used
+    // to be a side effect of LogcatMonitor's init, which was removed with the logcat reader.
+    NativeLibrary.ensureLoaded()
 
     // Squat on the proxy service name immediately, which creates the early IPC channel of
     // FrameworkService for our Zygisk module during system_server specialization.
