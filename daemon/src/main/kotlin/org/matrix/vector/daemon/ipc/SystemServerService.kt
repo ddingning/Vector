@@ -143,6 +143,15 @@ object SystemServerService : Binder(), IBinder.DeathRecipient {
    */
   internal fun adoptOriginService(name: String, binder: IBinder) {
     if (binder === this) return
+    // Another Vector daemon can register the same rendezvous name (for example after a module
+    // reinstall left a stale daemon alive). Its plain Binder has no interface descriptor while
+    // every real Android service does; adopting it would make two daemons forward transactions
+    // to each other until a binder stack overflows.
+    val descriptor = runCatching { binder.interfaceDescriptor }.getOrNull()
+    if (descriptor.isNullOrEmpty()) {
+      Log.w(TAG, "Ignoring registration for `$name` from a Binder without an interface descriptor")
+      return
+    }
     Log.d(TAG, "Intercepted system service registration with name `$name`")
     originService = binder
     runCatching { binder.linkToDeath(this, 0) }

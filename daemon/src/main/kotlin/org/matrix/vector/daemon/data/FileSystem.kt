@@ -87,7 +87,11 @@ object FileSystem {
   @Volatile private var preloadDex: SharedMemory? = null
 
   private val formatter = DateTimeFormatter.ISO_LOCAL_DATE_TIME.withZone(ZoneId.systemDefault())
-  private val lockPath: Path = basePath.resolve("lock")
+  // Kept outside basePath: uninstall.sh removes /data/adb/lspd while an old daemon may still be
+  // running, and unlinking the lock file would let the next service.sh create a fresh inode and
+  // acquire it alongside the old daemon (two daemons then cross-adopt each other's proxy service
+  // and forward binder transactions in an endless loop).
+  private val lockPath: Path = Paths.get("/data/adb/lspd.lock")
 
   init {
     runCatching {
