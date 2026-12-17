@@ -280,15 +280,6 @@ private fun StatusIndicator(
             label = "indicatorCorner",
         )
 
-    val breathing = rememberInfiniteTransition(label = "indicatorBreath")
-    val pulse by
-        breathing.animateFloat(
-            initialValue = 1f,
-            targetValue = 1.05f,
-            animationSpec = infiniteRepeatable(tween(1900), RepeatMode.Reverse),
-            label = "indicatorPulse",
-        )
-
     val icon =
         when (tone) {
             StatusTone.Active -> Icons.Rounded.Check
@@ -297,41 +288,10 @@ private fun StatusIndicator(
             StatusTone.Neutral -> null
         }
 
-    val hinting = hint && onClick != null && tone == StatusTone.Active
-    var asGear by remember { mutableStateOf(false) }
-    val spin = remember { Animatable(0f) }
-
-    LaunchedEffect(hinting) {
-        if (!hinting) {
-            asGear = false
-            return@LaunchedEffect
-        }
-        while (true) {
-            delay(HINT_PERIOD_MS)
-            asGear = true
-            repeat(HINT_TURNS) {
-                if (Random.nextBoolean()) {
-                    spin.animateTo(
-                        spin.value + FULL_TURN,
-                        animationSpec = tween(HINT_TURN_MS, easing = LinearEasing),
-                    )
-                } else {
-                    delay(HINT_TURN_MS.toLong())
-                }
-            }
-            asGear = false
-            spin.snapTo(spin.value.mod(FULL_TURN))
-        }
-    }
-
-    val morph by
-        animateFloatAsState(if (asGear) 1f else 0f, tween(MORPH_MS), label = "indicatorMorph")
-
     val base =
         Modifier.size(52.dp)
-            .scale(if (tone == StatusTone.Active) pulse else 1f)
             .clip(RoundedCornerShape(percent = corner.toInt()))
-            .background(tint.copy(alpha = lerp(RESTING_FILL, HINTING_FILL, morph)))
+            .background(tint.copy(alpha = RESTING_FILL))
     Box(
         modifier =
             (if (onClick == null) base else base.clickable(onClick = onClick)).semantics {
@@ -344,29 +304,7 @@ private fun StatusIndicator(
                 icon,
                 contentDescription = null,
                 tint = tint,
-                modifier =
-                    Modifier.size(26.dp).graphicsLayer {
-                        alpha = 1f - morph
-                        val leaving = lerp(1f, 0.6f, morph)
-                        scaleX = leaving
-                        scaleY = leaving
-                        rotationZ = -MORPH_TURN * morph
-                    },
-            )
-        }
-        if (tone == StatusTone.Active && onClick != null) {
-            Icon(
-                Icons.Rounded.Settings,
-                contentDescription = null,
-                tint = tint,
-                modifier =
-                    Modifier.size(26.dp).graphicsLayer {
-                        alpha = morph
-                        val arriving = lerp(0.6f, 1f, morph)
-                        scaleX = arriving
-                        scaleY = arriving
-                        rotationZ = spin.value
-                    },
+                modifier = Modifier.size(26.dp),
             )
         }
     }
